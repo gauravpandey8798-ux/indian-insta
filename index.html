@@ -9,7 +9,7 @@
   body{background:#050507;color:#fff;padding-bottom:65px}
   .app{max-width:430px;margin:0 auto;background:#000;min-height:100vh;border:1px solid #222;position:relative}
   .splash{position:fixed;inset:0;max-width:430px;margin:auto;z-index:300;background:linear-gradient(180deg,#2e104e,#7a2518 55%,#000);display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px;text-align:center}
-  .logo-box{width:84px;height:84px;margin:0 auto;border-radius:22px;background:linear-gradient(135deg,#ff9933,#fff,#138808);padding:4px;position:relative}
+  .logo-box{width:84px;height:84px;margin:0 auto;border-radius:22px;background:linear-gradient(135deg,#ff9933,#fff,#138808);padding:4px}
   .logo-in{width:100%;height:100%;border-radius:18px;background:#1b0633;display:grid;place-items:center;border:3px solid #fff;font-size:34px}
   .brand{font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#fff,#ff5e9c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:8px}
   .btn{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff7b00,#ff2a6d);cursor:pointer;margin-bottom:10px}
@@ -40,7 +40,6 @@
 </head>
 <body>
 <div class="app">
-  <!-- WELCOME SCREEN -->
   <div id="w-scr" class="splash">
     <div style="margin-top:20px">
       <div class="logo-box"><div class="logo-in">👑</div></div>
@@ -52,8 +51,6 @@
       <p style="margin-top:12px;font-size:16px;font-weight:bold;color:#ff9933;cursor:pointer" onclick="showAuth('login')">Login</p>
     </div>
   </div>
-
-  <!-- AUTH SCREEN (PHONE + PASSWORD ONLY) -->
   <div id="a-scr" class="splash" style="display:none;justify-content:center">
     <div>
       <div class="brand" style="font-size:32px">👑 Indian Insta</div>
@@ -66,85 +63,3 @@
       <p id="a-sw" style="margin-top:12px;font-size:13px;color:#ddd">नया अकाउंट बनाना है? <span style="color:#ff9933;font-weight:bold;cursor:pointer" onclick="showAuth('signup')">Sign Up</span></p>
     </div>
   </div>
-
-  <header>
-    <div class="brand" style="font-size:22px;margin:0">Indian Insta</div>
-    <button type="button" class="pill" onclick="localStorage.removeItem('ii_ses');location.reload()">Logout</button>
-  </header>
-
-  <!-- HOME -->
-  <div id="s-home" class="sec on">
-    <div class="stories" id="st-bar">
-      <div onclick="addSt()" style="min-width:62px;cursor:pointer"><div class="ring"><span>➕</span></div>Your Story</div>
-    </div>
-    <div style="padding:10px 12px;border-bottom:1px solid #1a1a1a">
-      <input type="text" id="p-txt" class="inp" placeholder="कुछ लिखें... (#Bharat #IndianInsta)">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <input type="file" id="p-file" accept="image/*,video/*" style="font-size:12px;color:#aaa">
-        <button type="button" class="btn" style="width:auto;padding:8px 16px;margin:0;font-size:13px" onclick="upPost()">Upload Post</button>
-      </div>
-    </div>
-    <div id="feed"><div class="empty" id="e-feed">अभी कोई पोस्ट नहीं है (0)<br>फोटो/वीडियो Upload करने पर ही दिखेगी। 🇮🇳</div></div>
-  </div>
-
-  <!-- EXPLORE -->
-  <div id="s-exp" class="sec">
-    <div style="padding:12px"><input type="text" class="inp" style="margin:0" placeholder="🔍 Search users, hashtags..."></div>
-    <div class="empty" id="e-exp">अभी कोई फोटो अपलोड नहीं हुई है (0)।</div>
-    <div class="grid" id="exp-g"></div>
-  </div>
-
-  <!-- REELS -->
-  <div id="s-reel" class="sec">
-    <div style="display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #222">
-      <b>Reels</b>
-      <input type="file" id="r-file" accept="video/*" style="display:none" onchange="upReel(event)">
-      <button type="button" class="pill" style="background:#dd2476;border:none" onclick="document.getElementById('r-file').click()">+ Upload Reel</button>
-    </div>
-    <div id="reels"><div class="empty" id="e-reel">अभी कोई Reel अपलोड नहीं हुई है (0)।</div></div>
-  </div>
-
-  <!-- CHAT -->
-  <div id="s-chat" class="sec">
-    <div style="padding:12px 16px;border-bottom:1px solid #222"><b>💬 Chats</b></div>
-    <div class="chat-box" id="c-box"><div class="empty" id="e-chat" style="padding:30px">अभी कोई मैसेज नहीं है (0)।</div></div>
-    <div style="display:flex;gap:8px;padding:10px">
-      <input type="text" id="m-in" class="inp" style="margin:0;border-radius:20px" placeholder="Message...">
-      <button type="button" class="btn" style="width:auto;padding:0 18px;margin:0" onclick="sendM()">Send</button>
-    </div>
-  </div>
-
-  <!-- PROFILE -->
-  <div id="s-prof" class="sec" style="padding:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-      <div style="width:70px;height:70px;border-radius:50%;border:3px solid #dd2476;display:grid;place-items:center;font-size:30px">🇮🇳</div>
-      <div style="display:flex;gap:16px;text-align:center">
-        <div><b id="cnt-p">0</b><br><small style="color:#888">Posts</small></div>
-        <div><b>0</b><br><small style="color:#888">Followers</small></div>
-        <div><b>0</b><br><small style="color:#888">Following</small></div>
-      </div>
-    </div>
-    <b id="p-nm">User</b>
-    <p id="p-ph" style="font-size:12px;color:#888;margin:2px 0 8px"></p>
-    <button type="button" class="inp" style="cursor:pointer" onclick="var n=prompt('नया नाम:');if(n)document.getElementById('p-nm').innerText=n">✏️ Edit Name</button>
-    <div class="grid" id="prof-g"></div>
-  </div>
-</div>
-
-<nav>
-  <button type="button" class="on" onclick="tab('home',this)"><span>🏠</span>Home</button>
-  <button type="button" onclick="tab('exp',this)"><span>🔍</span>Search</button>
-  <button type="button" onclick="tab('reel',this)"><span>🎬</span>Reels</button>
-  <button type="button" onclick="tab('chat',this)"><span>💬</span>Messages</button>
-  <button type="button" onclick="tab('prof',this)"><span>👤</span>Profile</button>
-</nav>
-
-<script>
-  var mode = 'login', pCnt = 0;
-  function getU(ph) { var d = localStorage.getItem('ii_u_' + ph); return d ? JSON.parse(d) : null; }
-  function loadU(u) {
-    document.getElementById('w-scr').style.display = 'none';
-    document.getElementById('a-scr').style.display = 'none';
-    document.getElementById('p-nm').innerText = u.name;
-    document.getElementById('p-ph').innerText = '📱 +91 ' + u.phone;
-  }
