@@ -3,15 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Indian Insta</title>
+<title>Indian Insta • Apna Desh, Apna Social App</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
   body{background:#050507;color:#fff;padding-bottom:65px}
   .app{max-width:430px;margin:0 auto;background:#000;min-height:100vh;border:1px solid #222;position:relative}
   .scr{position:fixed;inset:0;max-width:430px;margin:auto;z-index:300;background:linear-gradient(180deg,#2e104e,#7a2518 55%,#000);display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px;text-align:center}
   .brand{font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:bold;color:#ff9933}
-  .btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff7b00,#ff2a6d);cursor:pointer;margin-bottom:10px;text-decoration:none}
-  .inp{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#14141c;color:#fff;font-size:14px;margin-bottom:10px}
+  .btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff7b00,#ff2a6d);cursor:pointer;margin-bottom:10px}
+  .inp{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#14141c;color:#fff;font-size:14px;margin-bottom:10px;outline:none}
+  .otp-box{background:rgba(19,136,8,0.25);border:1px solid #22c55e;color:#4ade80;padding:8px;border-radius:10px;font-size:13px;margin-bottom:10px;display:none}
   header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #222}
   .card{margin:10px;border-radius:14px;overflow:hidden;background:#111;border:1px solid #222;padding-bottom:10px}
   .card img,.card video{width:100%;max-height:380px;object-fit:cover;display:block}
@@ -22,31 +23,46 @@
 </head>
 <body>
 <div class="app">
-  <!-- WELCOME -->
+  <!-- 1. WELCOME SCREEN -->
   <div id="w" class="scr">
     <div style="margin-top:30px"><div style="font-size:50px">👑🇮🇳</div><div class="brand">Indian Insta</div><p>Apna Desh, Apna Social App ❤️</p></div>
     <div>
-      <button class="btn" onclick="document.getElementById('w').style.display='none';document.getElementById('a').style.display='flex';document.getElementById('nm').style.display='block';document.getElementById('a').dataset.m='s'">Get Started (Sign Up) →</button>
-      <button class="btn" style="background:#222" onclick="document.getElementById('w').style.display='none';document.getElementById('a').style.display='flex';document.getElementById('nm').style.display='none';document.getElementById('a').dataset.m='l'">Login</button>
+      <button class="btn" onclick="document.getElementById('w').style.display='none';document.getElementById('a').style.display='flex';document.getElementById('nm').style.display='block';document.getElementById('otp-area').style.display='block';document.getElementById('pw-area').style.display='none';document.getElementById('a').dataset.m='s'">Get Started (Sign Up) →</button>
+      <button class="btn" style="background:#222" onclick="document.getElementById('w').style.display='none';document.getElementById('a').style.display='flex';document.getElementById('nm').style.display='none';document.getElementById('otp-area').style.display='none';document.getElementById('pw-area').style.display='block';document.getElementById('a').dataset.m='l'">Login</button>
     </div>
   </div>
 
-  <!-- AUTH (PHONE + PASSWORD ONLY) -->
-  <div id="a" data-m="l" class="scr" style="display:none;justify-content:center">
+  <!-- 2. PHONE -> OTP -> PASSWORD AUTH SCREEN -->
+  <div id="a" data-m="s" data-otp="" class="scr" style="display:none;justify-content:center">
     <div>
       <div class="brand">👑 Indian Insta</div><br>
-      <p id="err" style="color:#ff4b8b;margin-bottom:8px;font-weight:bold"></p>
-      <input id="nm" class="inp" placeholder="👤 आपका पूरा नाम">
+      <p id="err" style="color:#ff4b8b;margin-bottom:8px;font-weight:bold;font-size:13px"></p>
+      <div id="otp-msg" class="otp-box"></div>
+
+      <input id="nm" class="inp" placeholder="👤 आपका पूरा नाम (Full Name)">
       <input id="ph" class="inp" maxlength="10" placeholder="📱 10-Digit Phone Number">
-      <input id="pw" type="password" class="inp" placeholder="🔒 Password (4+ अक्षर)">
-      <button class="btn" onclick="var e=document.getElementById('err'),p=document.getElementById('ph').value.trim(),w=document.getElementById('pw').value.trim(),n=document.getElementById('nm').value.trim(),m=document.getElementById('a').dataset.m;if(p.length!==10||isNaN(p)){e.innerText='⚠️ 10-अंकों का Phone Number डालें!';return;}if(w.length<4){e.innerText='⚠️ Password 4+ अक्षरों का डालें!';return;}var u=localStorage.getItem('u_'+p);if(m==='s'){if(!n){e.innerText='⚠️ अपना नाम लिखें!';return;}if(u){e.innerText='⚠️ नंबर पहले से बना है, Login करें!';return;}localStorage.setItem('u_'+p,JSON.stringify({n:n,p:p,w:w}));localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=n;}else{if(!u){e.innerText='❌ पहले Sign Up करें!';return;}var d=JSON.parse(u);if(d.w!==w){e.innerText='❌ गलत Password!';return;}localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=d.n;}">Submit & Open App</button>
-      <p style="color:#ff9933;cursor:pointer;margin-top:10px" onclick="var a=document.getElementById('a'),s=a.dataset.m==='l';a.dataset.m=s?'s':'l';document.getElementById('nm').style.display=s?'block':'none';document.getElementById('err').innerText=''">Switch Login / Sign Up</p>
+
+      <!-- STEP A: SEND & VERIFY OTP -->
+      <div id="otp-area">
+        <button class="btn" style="background:#15803d" onclick="var e=document.getElementById('err'),p=document.getElementById('ph').value.trim(),n=document.getElementById('nm').value.trim();if(!n){e.innerText='⚠️ पहले अपना नाम लिखें!';return;}if(p.length!==10||isNaN(p)){e.innerText='⚠️ 10-अंकों का Phone Number डालें!';return;}if(localStorage.getItem('u_'+p)){e.innerText='⚠️ यह नंबर पहले से रजिस्टर्ड है! नीचे से Login करें।';return;}var code=Math.floor(1000+Math.random()*9000);document.getElementById('a').dataset.otp=code;e.innerText='';var om=document.getElementById('otp-msg');om.style.display='block';om.innerText='📩 +91 '+p+' पर आपका OTP है: '+code;document.getElementById('otp-in').style.display='block';document.getElementById('v-btn').style.display='block'">Send OTP 📲</button>
+        <input id="otp-in" class="inp" maxlength="4" style="display:none" placeholder="🔢 4-Digit OTP दर्ज करें">
+        <button id="v-btn" class="btn" style="display:none" onclick="var e=document.getElementById('err'),inCode=document.getElementById('otp-in').value.trim(),realCode=document.getElementById('a').dataset.otp;if(inCode!==realCode){e.innerText='❌ गलत OTP! सही OTP डालें।';return;}e.innerText='';document.getElementById('otp-msg').innerText='✅ OTP Verified! अब अपना Password बनाएं';document.getElementById('otp-area').style.display='none';document.getElementById('pw-area').style.display='block'">Verify OTP ✓</button>
+      </div>
+
+      <!-- STEP B: SET PASSWORD / LOGIN -->
+      <div id="pw-area" style="display:none">
+        <input id="pw" type="password" class="inp" placeholder="🔒 Password (कम से कम 4 अक्षर)">
+        <button class="btn" onclick="var e=document.getElementById('err'),p=document.getElementById('ph').value.trim(),w=document.getElementById('pw').value.trim(),n=document.getElementById('nm').value.trim(),m=document.getElementById('a').dataset.m;if(p.length!==10||isNaN(p)){e.innerText='⚠️ 10-अंकों का Phone Number डालें!';return;}if(w.length<4){e.innerText='⚠️ Password 4+ अक्षरों का डालें!';return;}var u=localStorage.getItem('u_'+p);if(m==='s'){localStorage.setItem('u_'+p,JSON.stringify({n:n,p:p,w:w}));localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=n;}else{if(!u){e.innerText='❌ नंबर रजिस्टर्ड नहीं है! पहले Sign Up करें।';return;}var d=JSON.parse(u);if(d.w!==w){e.innerText='❌ गलत Password!';return;}localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=d.n;}">Submit & Open App</button>
+      </div>
+
+      <p style="color:#ff9933;cursor:pointer;margin-top:10px;font-size:13px" onclick="var a=document.getElementById('a'),isL=a.dataset.m==='l';a.dataset.m=isL?'s':'l';document.getElementById('nm').style.display=isL?'block':'none';document.getElementById('otp-area').style.display=isL?'block':'none';document.getElementById('pw-area').style.display=isL?'none':'block';document.getElementById('otp-msg').style.display='none';document.getElementById('err').innerText=''">Switch Login / Sign Up</p>
     </div>
   </div>
 
+  <!-- HEADER -->
   <header><div class="brand" style="font-size:22px">Indian Insta</div><button onclick="localStorage.removeItem('ses');location.reload()" style="background:#222;color:#fff;border:none;padding:5px 10px;border-radius:8px;cursor:pointer">Logout</button></header>
 
-  <!-- HOME -->
+  <!-- HOME (0 FAKE DATA) -->
   <div id="s1" class="sec on" style="padding:10px">
     <input id="pt" class="inp" placeholder="कुछ लिखें... (#Bharat)">
     <input type="file" id="pf" accept="image/*,video/*" style="margin-bottom:10px;font-size:12px">
@@ -76,8 +92,3 @@
 </nav>
 
 <script>
-  var s=localStorage.getItem('ses'),u=s?localStorage.getItem('u_'+s):null;
-  if(u){document.getElementById('w').style.display='none';document.getElementById('unm').innerText=JSON.parse(u).n;}
-</script>
-</body>
-</html>
