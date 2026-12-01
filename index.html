@@ -3,61 +3,166 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Indian Insta • Apna Social App</title>
+<title>Indian Insta 🇮🇳</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-  body { background: #fafafa; color: #222; padding-bottom: 70px; }
-  body.dark { background: #121212; color: #f1f1f1; }
-  .wrap { max-width: 480px; margin: 0 auto; background: #fff; min-height: 100vh; border: 1px solid #ddd; }
-  body.dark .wrap { background: #1e1e1e; border-color: #333; }
-  header { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-bottom: 1px solid #ddd; position: sticky; top: 0; background: inherit; z-index: 50; }
-  .logo { font-size: 22px; font-weight: bold; color: #e1306c; font-style: italic; }
-  .btn { background: #0095f6; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: bold; }
-  .btn-gray { background: #eee; color: #222; border: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
-  .stories { display: flex; gap: 14px; padding: 14px 12px; overflow-x: auto; border-bottom: 1px solid #ddd; text-align: center; font-size: 12px; }
-  .story { min-width: 66px; cursor: pointer; }
-  .ring { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(45deg, #ff9933, #e1306c, #138808); padding: 3px; margin: 0 auto 5px; }
-  .ring span { background: #fff; color: #111; width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font-size: 25px; }
-  .box { padding: 14px; border-bottom: 1px solid #ddd; }
-  input[type="text"] { width: 100%; padding: 10px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 8px; font-size: 14px; }
-  .post { border-bottom: 1px solid #ddd; padding-bottom: 12px; }
-  .p-head { padding: 10px 14px; font-weight: bold; display: flex; justify-content: space-between; }
-  .p-media { min-height: 240px; background: linear-gradient(135deg, #ff9933, #fff, #138808); display: grid; place-items: center; font-size: 65px; color: #111; }
-  .p-media img, .p-media video { width: 100%; max-height: 380px; object-fit: cover; display: block; }
-  .p-act { padding: 10px 14px 4px; display: flex; gap: 16px; }
-  .p-act button { background: none; border: none; font-size: 20px; cursor: pointer; color: inherit; }
-  .chat-box { height: 220px; overflow-y: auto; border: 1px solid #ddd; border-radius: 10px; padding: 10px; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
-  .msg { padding: 8px 12px; border-radius: 14px; max-width: 78%; font-size: 14px; }
-  .msg.me { background: #0095f6; color: #fff; align-self: flex-end; }
-  .msg.them { background: #e4e6eb; color: #111; align-self: flex-start; }
-  .tab { display: none; }
-  .tab.on { display: block; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 480px; margin: 0 auto; background: #fff; border-top: 1px solid #ddd; display: flex; justify-content: space-around; padding: 10px 0; z-index: 50; }
-  body.dark nav { background: #1e1e1e; border-color: #333; }
-  nav button { background: none; border: none; font-size: 22px; cursor: pointer; }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 200; place-items: center; padding: 16px; }
-  .modal-card { width: 100%; max-width: 340px; height: 400px; border-radius: 16px; background: linear-gradient(135deg, #ff9933, #fff, #138808); color: #111; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+  body{background:#fafafa;color:#222;padding-bottom:65px}
+  body.dark{background:#121212;color:#f1f1f1}
+  .wrap{max-width:480px;margin:auto;background:#fff;min-height:100vh;border:1px solid #ddd}
+  body.dark .wrap{background:#1e1e1e;border-color:#333}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #ddd;position:sticky;top:0;background:inherit;z-index:50}
+  .logo{font-size:22px;font-weight:bold;color:#e1306c;font-style:italic}
+  .btn{background:#0095f6;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:bold}
+  .btn-g{background:#eee;color:#222;border:none;padding:6px 12px;border-radius:8px;cursor:pointer}
+  .stories{display:flex;gap:14px;padding:12px;overflow-x:auto;border-bottom:1px solid #ddd;text-align:center;font-size:12px}
+  .story{min-width:64px;cursor:pointer}
+  .ring{width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:3px;margin:0 auto 4px}
+  .ring span{background:#fff;color:#111;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:24px}
+  .box{padding:12px;border-bottom:1px solid #ddd}
+  input[type="text"]{width:100%;padding:9px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px}
+  .post{border-bottom:1px solid #ddd;padding-bottom:10px}
+  .p-head{padding:10px 14px;font-weight:bold;display:flex;justify-content:space-between}
+  .p-media{min-height:220px;background:linear-gradient(135deg,#ff9933,#fff,#138808);display:grid;place-items:center;font-size:60px;color:#111}
+  .p-media img,.p-media video{width:100%;max-height:360px;object-fit:cover;display:block}
+  .p-act{padding:8px 14px;display:flex;gap:15px}
+  .p-act button{background:none;border:none;font-size:20px;cursor:pointer;color:inherit}
+  .chat-box{height:220px;overflow-y:auto;border:1px solid #ddd;border-radius:10px;padding:10px;margin:10px 0;display:flex;flex-direction:column;gap:8px}
+  .msg{padding:8px 12px;border-radius:14px;max-width:78%;font-size:14px}
+  .msg.me{background:#0095f6;color:#fff;align-self:flex-end}
+  .msg.them{background:#e4e6eb;color:#111;align-self:flex-start}
+  .tab{display:none}.tab.on{display:block}
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:10px 0;z-index:50}
+  body.dark nav{background:#1e1e1e;border-color:#333}
+  nav button{background:none;border:none;font-size:22px;cursor:pointer}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:200;place-items:center;padding:16px}
+  .m-card{width:100%;max-width:340px;height:380px;border-radius:16px;background:linear-gradient(135deg,#ff9933,#fff,#138808);color:#111;padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div class="logo">Indian Insta 🇮🇳</div>
-    <button class="btn-gray" onclick="document.body.classList.toggle('dark')">🌓</button>
+    <button type="button" class="btn-g" onclick="document.body.classList.toggle('dark')">🌓</button>
   </header>
+
   <div id="t-home" class="tab on">
-    <div class="stories" id="story-list">
+    <div class="stories" id="s-list">
       <div class="story" onclick="addStory()"><div class="ring"><span>➕</span></div><div>Your Story</div></div>
-      <div class="story" onclick="openStory('Rahul ☑️','जय हिन्द! 🇮🇳 आज का मौसम शानदार है।',145)"><div class="ring"><span>😊</span></div><div>Rahul</div></div>
+      <div class="story" onclick="openStory('Rahul ☑️','जय हिन्द! 🇮🇳 भारत की डिजिटल क्रांति।',145)"><div class="ring"><span>😊</span></div><div>Rahul</div></div>
       <div class="story" onclick="openStory('Aman ☑️','क्रिकेट मैच कौन जीतेगा? 🏏',98)"><div class="ring"><span>😎</span></div><div>Aman</div></div>
       <div class="story" onclick="openStory('Priya ☑️','नया देसी गाना सुनें 🎵',210)"><div class="ring"><span>🌟</span></div><div>Priya</div></div>
     </div>
     <div class="box">
-      <input type="text" id="post-txt" placeholder="कुछ लिखें... (#Bharat)">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <input type="file" id="post-pic" accept="image/*,video/*" style="font-size:12px;">
+      <input type="text" id="p-txt" placeholder="कुछ लिखें... (#Bharat #IndianInsta)">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <input type="file" id="p-pic" accept="image/*,video/*" style="font-size:12px">
         <button type="button" class="btn" onclick="createPost()">Post करें</button>
       </div>
     </div>
     <div id="feed"></div>
   </div>
+
+  <div id="t-exp" class="tab box">
+    <h3>🔥 Indian Trending & Creators</h3><br>
+    <p style="color:#e1306c;font-weight:bold">#Bharat • #CricketIndia • #DesiFood • #StartupIndia</p><br>
+    <p style="display:flex;justify-content:space-between;padding:8px 0"><b>Rohan Tech India ☑️</b><button type="button" class="btn" onclick="this.innerText='Following'">Follow</button></p>
+    <p style="display:flex;justify-content:space-between;padding:8px 0"><b>Chef Vikram ☑️</b><button type="button" class="btn" onclick="this.innerText='Following'">Follow</button></p>
+  </div>
+
+  <div id="t-reel" class="tab box">
+    <h3>🎬 Indian Reels</h3><br>
+    <div class="p-media" style="border-radius:12px;height:320px">🏔️ कश्मीर से कन्याकुमारी 🇮🇳</div><br>
+    <button type="button" id="r-btn" class="btn-g" onclick="likeReel()">🤍 540 Likes</button>
+    <button type="button" class="btn-g" onclick="alert('🔗 Reel लिंक कॉपी हो गया!')">📤 Share</button>
+  </div>
+
+  <div id="t-chat" class="tab box">
+    <h3>💬 Indian Creators Chat</h3>
+    <div class="chat-box" id="c-msgs">
+      <div class="msg them"><b>Rahul:</b> नमस्ते दोस्तों! Indian Insta पर स्वागत है 🙏</div>
+      <div class="msg me">जय हिन्द! यह ऐप बहुत शानदार है 🇮🇳❤️</div>
+    </div>
+    <div style="display:flex;gap:6px">
+      <input type="text" id="m-in" style="margin:0" placeholder="मैसेज लिखें...">
+      <button type="button" class="btn" onclick="sendMsg()">भेजें</button>
+    </div>
+  </div>
+
+  <div id="t-prof" class="tab box">
+    <h2 id="u-name">Gaurav Pandey ☑️</h2>
+    <p style="color:#666;margin:6px 0">अपना देश, अपना सोशल ऐप ❤️ | Made in India 🇮🇳</p><br>
+    <p><b>1,540</b> Followers • <b>210</b> Following</p><br>
+    <button type="button" class="btn-g" onclick="var n=prompt('नया नाम:');if(n)document.getElementById('u-name').innerText=n+' ☑️'">✏️ Edit Profile</button>
+  </div>
+</div>
+
+<div class="modal" id="s-modal" onclick="this.style.display='none'">
+  <div class="m-card" onclick="event.stopPropagation()">
+    <h3 id="st-u">Rahul</h3>
+    <p id="st-t" style="font-size:18px;font-weight:bold"></p>
+    <div><span id="st-v">👁️ 145 Views</span><br><br><button type="button" class="btn" onclick="document.getElementById('s-modal').style.display='none'">बंद करें</button></div>
+  </div>
+</div>
+
+<nav>
+  <button type="button" onclick="go('home')">🏠</button>
+  <button type="button" onclick="go('exp')">🔍</button>
+  <button type="button" onclick="go('reel')">🎬</button>
+  <button type="button" onclick="go('chat')">💬</button>
+  <button type="button" onclick="go('prof')">👤</button>
+</nav>
+
+<script>
+  var rLiked = false;
+  var posts = [{id:1, user:"Gaurav Pandey ☑️", text:"जय हिन्द! Indian Insta पर आपका स्वागत है 🇮🇳 #Bharat", url:"", type:"tri", likes:108, liked:false, com:["शानदार ऐप! 🔥"]}];
+
+  function render() {
+    var f = document.getElementById("feed"); f.innerHTML = "";
+    for (var i = 0; i < posts.length; i++) {
+      var p = posts.at(i);
+      var m = p.type === "image" ? '<img src="'+p.url+'">' : (p.type === "video" ? '<video src="'+p.url+'" controls></video>' : "🇮🇳");
+      var c = ""; for (var j = 0; j < p.com.length; j++) c += "<div>💬 " + p.com.at(j) + "</div>";
+      f.innerHTML += '<div class="post"><div class="p-head"><span>'+p.user+'</span><span style="cursor:pointer" onclick="alert(\'Report दर्ज हो गई!\')">⋮</span></div>' +
+        '<div class="p-media">'+m+'</div><div class="p-act"><button type="button" onclick="likeP('+p.id+')">'+(p.liked?'❤️':'🤍')+' '+p.likes+'</button>' +
+        '<button type="button" onclick="alert(\'🔗 लिंक कॉपी हो गया!\')">📤</button></div><div style="padding:4px 14px"><b>'+p.user+'</b> '+p.text+'</div>' +
+        '<div style="padding:4px 14px;font-size:13px;color:#666">'+c+'</div>' +
+        '<div style="display:flex;gap:6px;padding:6px 14px"><input type="text" id="cm-'+p.id+'" style="margin:0;padding:7px" placeholder="कमेंट लिखें...">' +
+        '<button type="button" class="btn" onclick="addC('+p.id+')">Post</button></div></div>';
+    }
+  }
+
+  function createPost() {
+    var t = document.getElementById("p-txt").value.trim();
+    var fi = document.getElementById("p-pic");
+    var file = fi.files && fi.files.length > 0 ? fi.files.item(0) : null;
+    if (!t && !file) { alert("कृपया कुछ लिखें या फोटो/वीडियो चुनें!"); return; }
+    var url = file ? URL.createObjectURL(file) : "";
+    var type = file ? (file.type.indexOf("video") === 0 ? "video" : "image") : "tri";
+    posts.unshift({id:Date.now(), user:document.getElementById("u-name").innerText, text:t||"नई पोस्ट 🇮🇳", url:url, type:type, likes:1, liked:true, com:[]});
+    document.getElementById("p-txt").value = ""; fi.value = ""; render();
+  }
+
+  function likeP(id) {
+    for (var i = 0; i < posts.length; i++) {
+      if (posts.at(i).id === id) {
+        posts.at(i).liked = !posts.at(i).liked;
+        posts.at(i).likes += posts.at(i).liked ? 1 : -1;
+      }
+    }
+    render();
+  }
+
+  function likeReel() {
+    rLiked = !rLiked;
+    document.getElementById("r-btn").innerText = rLiked ? "❤️ 541 Likes" : "🤍 540 Likes";
+  }
+
+  function addC(id) {
+    var inp = document.getElementById("cm-"+id); if (!inp.value.trim()) return;
+    for (var i = 0; i < posts.length; i++) if (posts.at(i).id === id) posts.at(i).com.push(inp.value.trim());
+    render();
+  }
+
+  function openStory(u, t, v) {
+    document.getElementById("st-u").innerText = u;
+    document.getElementById("st-t").innerText = t;
