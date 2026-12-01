@@ -1,12 +1,72 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indian Insta</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indian Insta</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f4f4f4;color:#222}
+header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #ddd}
+.logo{font-size:27px;font-weight:bold;color:#e1306c}
+nav a{margin-left:15px;text-decoration:none;color:#333;font-weight:bold}
+.container{max-width:600px;margin:25px auto;padding:10px}
+.welcome{text-align:center;padding:25px}
+.welcome h1{color:#e1306c;margin-bottom:10px}
+.stories{display:flex;gap:15px;overflow-x:auto;background:white;padding:18px;border-radius:12px;margin-bottom:20px}
+.story{text-align:center;min-width:65px;font-size:13px}
+.circle{width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,orange,#e1306c,#833ab4);padding:4px;margin:auto auto 7px}
+.circle span{display:grid;place-items:center;background:white;width:100%;height:100%;border-radius:50%;font-size:25px}
+.post{background:white;border-radius:12px;margin-bottom:22px;overflow:hidden}
+.post-head{padding:15px;font-weight:bold}
+.photo{height:280px;display:grid;place-items:center;font-size:85px;background:linear-gradient(135deg,#ff9933,white,#138808)}
+.post-actions{padding:15px;font-size:24px}
+.post-actions button{border:0;background:none;font-size:27px;cursor:pointer;margin-right:12px}
+.caption{padding:0 15px 18px}
+footer{text-align:center;padding:25px;color:#777}
+</style>
 </head>
 <body>
-    <h1>Welcome to Indian Insta 🇮🇳</h1>
-    <p>Apna Desh, Apna Social App</p>
+<header>
+<div class="logo">🇮🇳 Indian Insta</div>
+<nav>
+<a href="#">Home</a>
+<a href="#">Explore</a>
+<a href="#">Profile</a>
+</nav>
+</header>
+<div class="container">
+<div class="welcome">
+<h1>Welcome to Indian Insta</h1>
+<p>Apna Desh, Apna Social App ❤️</p>
+</div>
+<div class="stories">
+<div class="story"><div class="circle"><span>➕</span></div>Your Story</div>
+<div class="story"><div class="circle"><span>😊</span></div>Rahul</div>
+<div class="story"><div class="circle"><span>😎</span></div>Aman</div>
+<div class="story"><div class="circle"><span>🌟</span></div>Priya</div>
+<div class="story"><div class="circle"><span>🎵</span></div>Neha</div>
+</div>
+<div class="post">
+<div class="post-head">🇮🇳 Indian Creator</div>
+<div class="photo">🇮🇳</div>
+<div class="post-actions">
+<button onclick="likePost(this)">♡</button>
+<button>💬</button>
+<button>↗</button>
+</div>
+<div class="caption">
+<b>Welcome to Indian Insta!</b>
+<p>Share • Connect • Grow ❤️</p>
+</div>
+</div>
+</div>
+<footer>© 2026 Indian Insta | Apna Desh, Apna Social App</footer>
+<script>
+function likePost(button){
+button.textContent=button.textContent==="♡"?"❤️":"♡";
+}
+</script>
 </body>
 </html>
