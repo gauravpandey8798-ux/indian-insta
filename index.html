@@ -14,6 +14,13 @@
   .inp{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#14141c;color:#fff;font-size:14px;margin-bottom:10px;outline:none}
   .otp-box{background:rgba(19,136,8,0.25);border:1px solid #22c55e;color:#4ade80;padding:8px;border-radius:10px;font-size:13px;margin-bottom:10px;display:none}
   header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #222}
+
+  /* 7 STORIES BAR */
+  .stories{display:flex;gap:12px;padding:12px;overflow-x:auto;border-bottom:1px solid #1a1a1a;text-align:center;font-size:11px}
+  .st-item{min-width:64px;cursor:pointer}
+  .ring{width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 4px}
+  .ring span,.ring img{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#111;font-size:22px;object-fit:cover}
+
   .card{margin:10px;border-radius:14px;overflow:hidden;background:#111;border:1px solid #222;padding-bottom:10px}
   .card img,.card video{width:100%;max-height:380px;object-fit:cover;display:block}
   .sec{display:none}.sec.on{display:block}
@@ -42,14 +49,12 @@
       <input id="nm" class="inp" placeholder="👤 आपका पूरा नाम (Full Name)">
       <input id="ph" class="inp" maxlength="10" placeholder="📱 10-Digit Phone Number">
 
-      <!-- STEP A: SEND & VERIFY OTP -->
       <div id="otp-area">
         <button class="btn" style="background:#15803d" onclick="var e=document.getElementById('err'),p=document.getElementById('ph').value.trim(),n=document.getElementById('nm').value.trim();if(!n){e.innerText='⚠️ पहले अपना नाम लिखें!';return;}if(p.length!==10||isNaN(p)){e.innerText='⚠️ 10-अंकों का Phone Number डालें!';return;}if(localStorage.getItem('u_'+p)){e.innerText='⚠️ यह नंबर पहले से रजिस्टर्ड है! नीचे से Login करें।';return;}var code=Math.floor(1000+Math.random()*9000);document.getElementById('a').dataset.otp=code;e.innerText='';var om=document.getElementById('otp-msg');om.style.display='block';om.innerText='📩 +91 '+p+' पर आपका OTP है: '+code;document.getElementById('otp-in').style.display='block';document.getElementById('v-btn').style.display='block'">Send OTP 📲</button>
         <input id="otp-in" class="inp" maxlength="4" style="display:none" placeholder="🔢 4-Digit OTP दर्ज करें">
         <button id="v-btn" class="btn" style="display:none" onclick="var e=document.getElementById('err'),inCode=document.getElementById('otp-in').value.trim(),realCode=document.getElementById('a').dataset.otp;if(inCode!==realCode){e.innerText='❌ गलत OTP! सही OTP डालें।';return;}e.innerText='';document.getElementById('otp-msg').innerText='✅ OTP Verified! अब अपना Password बनाएं';document.getElementById('otp-area').style.display='none';document.getElementById('pw-area').style.display='block'">Verify OTP ✓</button>
       </div>
 
-      <!-- STEP B: SET PASSWORD / LOGIN -->
       <div id="pw-area" style="display:none">
         <input id="pw" type="password" class="inp" placeholder="🔒 Password (कम से कम 4 अक्षर)">
         <button class="btn" onclick="var e=document.getElementById('err'),p=document.getElementById('ph').value.trim(),w=document.getElementById('pw').value.trim(),n=document.getElementById('nm').value.trim(),m=document.getElementById('a').dataset.m;if(p.length!==10||isNaN(p)){e.innerText='⚠️ 10-अंकों का Phone Number डालें!';return;}if(w.length<4){e.innerText='⚠️ Password 4+ अक्षरों का डालें!';return;}var u=localStorage.getItem('u_'+p);if(m==='s'){localStorage.setItem('u_'+p,JSON.stringify({n:n,p:p,w:w}));localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=n;}else{if(!u){e.innerText='❌ नंबर रजिस्टर्ड नहीं है! पहले Sign Up करें।';return;}var d=JSON.parse(u);if(d.w!==w){e.innerText='❌ गलत Password!';return;}localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=d.n;}">Submit & Open App</button>
@@ -62,12 +67,21 @@
   <!-- HEADER -->
   <header><div class="brand" style="font-size:22px">Indian Insta</div><button onclick="localStorage.removeItem('ses');location.reload()" style="background:#222;color:#fff;border:none;padding:5px 10px;border-radius:8px;cursor:pointer">Logout</button></header>
 
-  <!-- HOME (0 FAKE DATA) -->
-  <div id="s1" class="sec on" style="padding:10px">
-    <input id="pt" class="inp" placeholder="कुछ लिखें... (#Bharat)">
-    <input type="file" id="pf" accept="image/*,video/*" style="margin-bottom:10px;font-size:12px">
-    <button class="btn" onclick="var t=document.getElementById('pt').value,f=document.getElementById('pf').files.item(0);if(!f){alert('पहले Photo/Video चुनें!');return;}var u=URL.createObjectURL(f),v=f.type.indexOf('video')===0,m=v?'<video src=\''+u+'\' controls></video>':'<img src=\''+u+'\'>',n=document.getElementById('unm').innerText;document.getElementById('ef').style.display='none';document.getElementById('fd').insertAdjacentHTML('afterbegin','<div class=\'card\'><div style=\'padding:10px;font-weight:bold\'>🇮🇳 '+n+'</div>'+m+'<div style=\'padding:10px\'><button onclick=\'this.innerText=this.dataset.l==\"1\"?\"🤍 0\":\"❤️ 1\";this.dataset.l=this.dataset.l==\"1\"?\"0\":\"1\"\' style=\'background:none;border:none;color:#fff;font-size:18px;cursor:pointer\'>🤍 0</button> <span style=\'margin-left:10px\'>'+t+'</span></div></div>');document.getElementById('cp').innerText=Number(document.getElementById('cp').innerText)+1;document.getElementById('pt').value='';document.getElementById('pf').value=''">Upload Post</button>
-    <div id="fd"><p id="ef" style="text-align:center;color:#777;padding:40px">अभी कोई पोस्ट नहीं है (0)</p></div>
+  <!-- HOME (UP TO 7 STORIES + 0 FAKE DATA) -->
+  <div id="s1" class="sec on">
+    <div class="stories" id="st-bar" data-cnt="0">
+      <div class="st-item" onclick="var bar=document.getElementById('st-bar'),c=Number(bar.dataset.cnt);if(c>=7){alert('⚠️ आप एक बार में अधिकतम 7 Stories ही लगा सकते हैं!');return;}var t=prompt('Story '+(c+1)+'/7 के लिए अपना संदेश लिखें:');if(!t)return;c++;bar.dataset.cnt=c;document.getElementById('st-lbl').innerText='Story ('+c+'/7)';bar.insertAdjacentHTML('beforeend','<div class=\'st-item\' onclick=\'alert(this.dataset.s)\' data-s=\'Story '+c+': '+t+'\'><div class=\'ring\'><span>🇮🇳</span></div>Story '+c+'</div>')">
+        <div class="ring"><span>➕</span></div>
+        <div id="st-lbl">Story (0/7)</div>
+      </div>
+    </div>
+
+    <div style="padding:10px">
+      <input id="pt" class="inp" placeholder="कुछ लिखें... (#Bharat)">
+      <input type="file" id="pf" accept="image/*,video/*" style="margin-bottom:10px;font-size:12px">
+      <button class="btn" onclick="var t=document.getElementById('pt').value,f=document.getElementById('pf').files.item(0);if(!f){alert('पहले Photo/Video चुनें!');return;}var u=URL.createObjectURL(f),v=f.type.indexOf('video')===0,m=v?'<video src=\''+u+'\' controls></video>':'<img src=\''+u+'\'>',n=document.getElementById('unm').innerText;document.getElementById('ef').style.display='none';document.getElementById('fd').insertAdjacentHTML('afterbegin','<div class=\'card\'><div style=\'padding:10px;font-weight:bold\'>🇮🇳 '+n+'</div>'+m+'<div style=\'padding:10px\'><button onclick=\'this.innerText=this.dataset.l==\"1\"?\"🤍 0\":\"❤️ 1\";this.dataset.l=this.dataset.l==\"1\"?\"0\":\"1\"\' style=\'background:none;border:none;color:#fff;font-size:18px;cursor:pointer\'>🤍 0</button> <span style=\'margin-left:10px\'>'+t+'</span></div></div>');document.getElementById('cp').innerText=Number(document.getElementById('cp').innerText)+1;document.getElementById('pt').value='';document.getElementById('pf').value=''">Upload Post</button>
+      <div id="fd"><p id="ef" style="text-align:center;color:#777;padding:40px">अभी कोई पोस्ट नहीं है (0)</p></div>
+    </div>
   </div>
 
   <!-- CHAT -->
@@ -75,20 +89,3 @@
     <h3>💬 Live Chat</h3>
     <div id="cb" style="height:240px;overflow-y:auto;border:1px solid #222;border-radius:10px;padding:10px;margin:10px 0"><p id="ec" style="color:#777;text-align:center">अभी कोई मैसेज नहीं है (0)</p></div>
     <input id="mi" class="inp" placeholder="Message लिखें...">
-    <button class="btn" onclick="var i=document.getElementById('mi');if(!i.value)return;document.getElementById('ec').style.display='none';document.getElementById('cb').innerHTML+='<div style=\'background:#dd2476;padding:8px 12px;border-radius:12px;margin-bottom:6px\'>'+i.value+'</div>';i.value=''">Send</button>
-  </div>
-
-  <!-- PROFILE -->
-  <div id="s3" class="sec" style="padding:16px">
-    <h2 id="unm">User</h2>
-    <p style="color:#888;margin:8px 0">Posts: <b id="cp">0</b> • Followers: <b>0</b> • Following: <b>0</b></p>
-  </div>
-</div>
-
-<nav>
-  <button onclick="document.getElementById('s1').style.display='block';document.getElementById('s2').style.display='none';document.getElementById('s3').style.display='none'">🏠 Home</button>
-  <button onclick="document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='block';document.getElementById('s3').style.display='none'">💬 Chat</button>
-  <button onclick="document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='none';document.getElementById('s3').style.display='block'">👤 Profile</button>
-</nav>
-
-<script>
