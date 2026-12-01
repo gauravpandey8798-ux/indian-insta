@@ -6,137 +6,147 @@
 <title>Indian Insta • Apna Desh, Apna Social App</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
-  body{background:#09090b;color:#fff;padding-bottom:68px}
-  .app{max-width:440px;margin:0 auto;background:#000;min-height:100vh;border-left:1px solid #222;border-right:1px solid #222;position:relative;overflow-x:hidden}
+  body{background:#050507;color:#fff;padding-bottom:68px}
+  .app{max-width:430px;margin:0 auto;background:#000;min-height:100vh;border-left:1px solid #222;border-right:1px solid #222;position:relative;overflow-x:hidden}
 
-  /* Welcome & Login Screens */
-  .overlay-scr{position:fixed;inset:0;max-width:440px;margin:auto;z-index:300;display:flex;flex-direction:column;justify-content:space-between;padding:30px 22px;text-align:center}
-  #scr-welcome{background:radial-gradient(circle at top,#3b1d5e 0%,#120822 55%,#000 100%)}
-  #scr-login{background:linear-gradient(180deg,#1a0b2e 0%,#000 100%);display:none}
-  .crown-logo{font-size:52px;margin-top:20px;filter:drop-shadow(0 0 15px rgba(255,153,51,0.6))}
-  .brand-title{font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#fff,#138808);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:8px 0}
-  .gate-art{font-size:80px;margin:15px 0;background:linear-gradient(180deg,rgba(255,153,51,0.2),rgba(19,136,8,0.2));border-radius:20px;padding:20px}
-  .grad-btn{width:100%;padding:13px;border:none;border-radius:25px;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff512f,#dd2476);cursor:pointer;box-shadow:0 4px 15px rgba(221,36,118,0.4)}
-  .dark-inp{width:100%;padding:13px 16px;border-radius:14px;border:1px solid #333;background:#141418;color:#fff;font-size:14px;margin-bottom:12px;outline:none}
-  .social-btn{width:100%;padding:11px;border-radius:14px;border:1px solid #333;background:#141418;color:#fff;font-size:14px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+  /* SCREEN 1 & 2: WELCOME & LOGIN (EXACT PHOTO UI) */
+  .splash{
+    position:fixed;inset:0;max-width:430px;margin:auto;z-index:300;
+    background:linear-gradient(180deg,rgba(45,18,75,0.82) 0%,rgba(120,40,30,0.65) 55%,rgba(0,0,0,0.96) 100%),
+               url('https://unsplash.com') center/cover;
+    display:flex;flex-direction:column;justify-content:space-between;padding:36px 24px 28px;text-align:center
+  }
+  .logo-badge{
+    width:88px;height:88px;margin:0 auto;border-radius:24px;
+    background:linear-gradient(135deg,#ff9933 0%,#ffffff 50%,#138808 100%);
+    padding:5px;box-shadow:0 8px 25px rgba(255,153,51,0.5);position:relative
+  }
+  .logo-inner{
+    width:100%;height:100%;border-radius:20px;background:radial-gradient(circle,#2a0845,#000);
+    display:grid;place-items:center;border:3px solid #fff
+  }
+  .cam-ring{width:38px;height:38px;border-radius:50%;border:4px solid #ff9933;display:grid;place-items:center}
+  .cam-dot{width:12px;height:12px;border-radius:50%;background:#138808}
+  .crown{position:absolute;top:-24px;left:-10px;font-size:32px;transform:rotate(-18deg);filter:drop-shadow(0 2px 6px #000)}
+  .script-brand{
+    font-family:'Georgia',serif;font-style:italic;font-size:38px;font-weight:bold;
+    background:linear-gradient(90deg,#ff9933,#fff,#ff5e9c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    text-shadow:0 4px 20px rgba(0,0,0,0.4);margin-top:10px
+  }
+  .btn-orange{
+    width:100%;padding:14px;border:none;border-radius:16px;font-size:16px;font-weight:bold;color:#fff;
+    background:linear-gradient(90deg,#ff7b00,#ff2a6d);cursor:pointer;box-shadow:0 6px 20px rgba(255,80,50,0.45)
+  }
+  .btn-pink{
+    width:100%;padding:13px;border:none;border-radius:14px;font-size:16px;font-weight:bold;color:#fff;
+    background:linear-gradient(90deg,#ff512f,#dd2476);cursor:pointer;box-shadow:0 4px 18px rgba(221,36,118,0.5)
+  }
+  .glass-inp{
+    width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.2);
+    background:rgba(15,15,25,0.78);color:#fff;font-size:14px;margin-bottom:12px;outline:none
+  }
+  .oauth-btn{
+    width:100%;padding:11px;border-radius:14px;border:1px solid rgba(255,255,255,0.18);
+    background:rgba(20,20,30,0.85);color:#fff;font-size:14px;margin-bottom:10px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:10px
+  }
 
-  /* Header & Stories */
-  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#000;border-bottom:1px solid #1f1f1f;position:sticky;top:0;z-index:50}
-  .h-logo{font-family:Georgia,serif;font-style:italic;font-size:22px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#ff4b8b,#138808);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-  .stories{display:flex;gap:14px;padding:12px;overflow-x:auto;border-bottom:1px solid #1a1a1a}
-  .story{text-align:center;min-width:64px;font-size:11px;cursor:pointer;color:#ddd}
-  .ring{width:60px;height:60px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 5px}
-  .ring span{background:#111;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:24px}
+  /* HEADER & STORIES */
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#000;border-bottom:1px solid #1c1c1c;position:sticky;top:0;z-index:50}
+  .h-brand{font-family:Georgia,serif;font-style:italic;font-size:23px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#ff4b8b,#138808);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .stories{display:flex;gap:14px;padding:12px;overflow-x:auto;border-bottom:1px solid #181818}
+  .story{text-align:center;min-width:64px;font-size:11px;cursor:pointer;color:#e5e5e5}
+  .ring{width:62px;height:62px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 5px}
+  .ring img,.ring span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#111;border:2px solid #000}
 
-  /* Post Creator & Feed */
-  .create-card{padding:12px;border-bottom:1px solid #1a1a1a;background:#0a0a0c}
-  .post{border-bottom:1px solid #1a1a1a;padding-bottom:12px}
-  .p-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:14px;font-weight:600}
-  .p-media{min-height:280px;background:linear-gradient(135deg,#ff9933,#1a1a2e,#138808);display:grid;place-items:center;font-size:70px;position:relative}
-  .p-media img,.p-media video{width:100%;max-height:420px;object-fit:cover;display:block}
+  /* FEED POSTS */
+  .post{border-bottom:1px solid #181818;padding-bottom:12px}
+  .p-head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-size:13.5px;font-weight:600}
+  .p-dp{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid #ff9933}
+  .p-media{width:100%;min-height:320px;background:#111;display:grid;place-items:center;overflow:hidden}
+  .p-media img,.p-media video{width:100%;max-height:440px;object-fit:cover;display:block}
   .p-acts{display:flex;justify-content:space-between;padding:10px 14px 4px}
   .act-b{background:none;border:none;color:#fff;font-size:21px;cursor:pointer;margin-right:14px}
-  .p-cap{padding:4px 14px;font-size:13.5px;line-height:1.4;color:#eee}
-  .p-com{padding:4px 14px;font-size:12.5px;color:#999}
+  .p-cap{padding:3px 14px;font-size:13.5px;line-height:1.4;color:#eee}
 
-  /* Reels */
-  .reel-view{position:relative;height:520px;margin:10px;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#1e1b4b,#000);display:flex;flex-direction:column;justify-content:flex-end;padding:18px;border:1px solid #222}
-  .reel-center{position:absolute;inset:0;display:grid;place-items:center;font-size:80px}
-  .reel-side{position:absolute;right:14px;bottom:25px;display:flex;flex-direction:column;gap:18px;text-align:center;z-index:2}
-  .reel-side button{background:none;border:none;color:#fff;font-size:24px;cursor:pointer}
+  /* REELS (FULL VERTICAL PHOTO UI) */
+  .reel-card{position:relative;height:540px;margin:8px;border-radius:16px;overflow:hidden;background:#111;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+  .reel-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.85)}
+  .reel-side{position:absolute;right:14px;bottom:24px;display:flex;flex-direction:column;gap:18px;text-align:center;z-index:2}
+  .reel-side button{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;text-shadow:0 2px 6px #000}
 
-  /* Chats & Group Call */
-  .chat-item{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1a1a1a;cursor:pointer}
-  .chat-box{height:210px;overflow-y:auto;padding:12px;background:#0a0a0c;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #222}
+  /* CHATS & 4-PERSON GROUP CALL */
+  .chat-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #181818;cursor:pointer}
+  .c-av{width:46px;height:46px;border-radius:50%;object-fit:cover;margin-right:12px}
+  .chat-win{height:200px;overflow-y:auto;padding:12px;background:#09090d;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #222}
   .msg{padding:9px 14px;border-radius:16px;max-width:78%;font-size:13.5px}
   .msg.me{background:linear-gradient(90deg,#ff512f,#dd2476);color:#fff;align-self:flex-end}
-  .msg.them{background:#1f1f24;color:#eee;align-self:flex-start}
+  .msg.them{background:#1c1c24;color:#eee;align-self:flex-start}
   .call-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
-  .call-tile{height:150px;border-radius:14px;background:#18181f;border:1px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:38px}
+  .call-box{position:relative;height:165px;border-radius:14px;overflow:hidden;border:1px solid #333}
+  .call-box img{width:100%;height:100%;object-fit:cover}
+  .call-name{position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,0.65);padding:2px 8px;border-radius:8px;font-size:11px}
 
-  /* Profile & Explore */
-  .prof-top{display:flex;align-items:center;justify-content:space-between;padding:18px 16px}
-  .prof-dp{width:76px;height:76px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#dd2476,#138808);padding:3px}
-  .prof-dp span{width:100%;height:100%;background:#111;border-radius:50%;display:grid;place-items:center;font-size:34px}
+  /* PROFILE & EXPLORE GRID */
+  .prof-head{display:flex;align-items:center;justify-content:space-between;padding:18px 16px}
+  .prof-dp{width:78px;height:78px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#dd2476,#138808);padding:3px}
+  .prof-dp img{width:100%;height:100%;border-radius:50%;object-fit:cover}
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:8px}
-  .g-cell{aspect-ratio:1/1;background:#16161d;display:grid;place-items:center;font-size:32px;overflow:hidden}
-  .g-cell img{width:100%;height:100%;object-fit:cover}
-  .pill{padding:6px 12px;border-radius:16px;background:#1a1a22;border:1px solid #333;color:#fff;font-size:12px;cursor:pointer}
+  .g-tile{position:relative;aspect-ratio:1/1;background:#16161d;overflow:hidden}
+  .g-tile img{width:100%;height:100%;object-fit:cover}
+  .g-label{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0.35);font-weight:bold;font-size:15px;text-align:center;padding:6px}
+  .pill{padding:6px 13px;border-radius:16px;background:#1a1a22;border:1px solid #333;color:#fff;font-size:12px;cursor:pointer;white-space:nowrap}
 
-  /* Sections & Bottom Nav */
   .sec{display:none}.sec.on{display:block}
-  nav{position:fixed;bottom:0;left:0;right:0;max-width:440px;margin:auto;background:#09090b;border-top:1px solid #222;display:flex;justify-content:space-around;padding:10px 0;z-index:50}
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#08080a;border-top:1px solid #1f1f1f;display:flex;justify-content:space-around;padding:9px 0;z-index:50}
   nav button{background:none;border:none;color:#888;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
   nav button.on{color:#ff4b8b;font-weight:bold}
   nav button span{font-size:20px}
-  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:400;place-items:center;padding:16px}
-  .st-card{width:100%;max-width:340px;height:440px;border-radius:18px;background:linear-gradient(135deg,#ff9933,#1e1b4b,#138808);padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:400;place-items:center;padding:16px}
+  .st-view{width:100%;max-width:340px;height:460px;border-radius:18px;background:linear-gradient(135deg,#ff9933,#1e1b4b,#138808);padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
 </style>
 </head>
 <body>
 
 <div class="app">
-  <!-- SCREEN 1: WELCOME (INDIA GATE THEME) -->
-  <div id="scr-welcome" class="overlay-scr">
-    <div>
-      <div class="crown-logo">👑🇮🇳</div>
-      <div class="brand-title">Indian Insta</div>
-      <p style="color:#ccc;font-size:14px">Apna Desh, Apna Social App ❤️</p>
+  <!-- SCREEN 1: WELCOME (EXACT INDIA GATE + CROWN TRICOLOR LOGO) -->
+  <div id="scr-welcome" class="splash">
+    <div style="margin-top:24px">
+      <div class="logo-badge">
+        <div class="crown">👑</div>
+        <div class="logo-inner"><div class="cam-ring"><div class="cam-dot"></div></div></div>
+      </div>
+      <div class="script-brand">Indian Insta</div>
+      <p style="color:#f1f1f1;font-size:14px;margin-top:4px">Apna Desh, Apna Social App ❤️</p>
     </div>
-    <div class="gate-art">🏛️🇮🇳✨</div>
     <div>
-      <button type="button" class="grad-btn" onclick="openAppDirect()">Get Started →</button>
-      <p style="margin-top:14px;font-size:14px;color:#ff9933;cursor:pointer" onclick="showLogin()">Login</p>
+      <button type="button" class="btn-orange" onclick="enterApp()">Get Started →</button>
+      <p style="margin-top:14px;font-size:15px;font-weight:bold;color:#ff9933;cursor:pointer" onclick="openLogin()">Login</p>
     </div>
   </div>
 
   <!-- SCREEN 2: LOGIN -->
-  <div id="scr-login" class="overlay-scr">
+  <div id="scr-login" class="splash" style="display:none;justify-content:center">
     <div>
-      <div class="crown-logo">👑🇮🇳</div>
-      <div class="brand-title" style="font-size:30px">Indian Insta</div>
-      <h3 style="margin-top:10px">Welcome Back 👋</h3>
-      <p style="color:#999;font-size:13px;margin-bottom:18px">Login to continue</p>
-      <input type="text" id="in-user" class="dark-inp" placeholder="📱 Phone Number / Name (e.g. Gaurav)">
-      <input type="password" class="dark-inp" placeholder="🔒 Password">
-      <button type="button" class="grad-btn" onclick="doLogin()">Login</button>
-    </div>
-    <div>
-      <button type="button" class="social-btn" onclick="openAppDirect()">🌐 Continue with Google</button>
-      <button type="button" class="social-btn" onclick="openAppDirect()">📘 Continue with Facebook</button>
-    </div>
-  </div>
-
-  <!-- MAIN HEADER -->
-  <header>
-    <div class="h-logo">👑 Indian Insta</div>
-    <div style="display:flex;gap:14px;font-size:20px">
-      <span style="cursor:pointer" onclick="alert('❤️ Riya और Aman ने आपकी पोस्ट Like की!')">🤍</span>
-      <span style="cursor:pointer" onclick="goTab('chat',document.getElementById('nav-chat'))">💬</span>
-    </div>
-  </header>
-
-  <!-- SCREEN 3: HOME FEED -->
-  <div id="sec-home" class="sec on">
-    <div class="stories" id="st-bar">
-      <div class="story" onclick="addStory()"><div class="ring"><span>➕</span></div><div>Your Story</div></div>
-      <div class="story" onclick="viewStory('Riya','Proud to be Indian 🇮🇳❤️',248)"><div class="ring"><span>👩🏻</span></div><div>Riya</div></div>
-      <div class="story" onclick="viewStory('Aman','क्रिकेट मैच लाइव 🏏🔥',185)"><div class="ring"><span>🧑🏻</span></div><div>Aman</div></div>
-      <div class="story" onclick="viewStory('Sneha','Vande Mataram 🎶✨',310)"><div class="ring"><span>👧🏻</span></div><div>Sneha</div></div>
-    </div>
-
-    <div class="create-card">
-      <input type="text" id="post-txt" class="dark-inp" style="margin-bottom:8px" placeholder="कुछ लिखें... (#VandeMataram #Bharat)">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <input type="file" id="post-file" accept="image/*,video/*" style="font-size:12px;color:#aaa">
-        <button type="button" class="grad-btn" style="width:auto;padding:8px 18px;font-size:13px" onclick="createPost()">Post करें</button>
+      <div class="logo-badge" style="width:74px;height:74px">
+        <div class="crown" style="font-size:26px;top:-18px">👑</div>
+        <div class="logo-inner"><div class="cam-ring" style="width:30px;height:30px"><div class="cam-dot"></div></div></div>
       </div>
+      <div class="script-brand" style="font-size:32px">Indian Insta</div>
+      <h3 style="margin-top:8px">Welcome Back 👋</h3>
+      <p style="color:#ccc;font-size:12.5px;margin-bottom:16px">Login to continue</p>
+      <input type="text" id="in-name" class="glass-inp" placeholder="📱 Phone Number / Email">
+      <input type="password" class="glass-inp" placeholder="🔒 Password">
+      <button type="button" class="btn-pink" onclick="submitLogin()">Login</button>
+      <p style="font-size:12px;color:#bbb;margin:12px 0">OR</p>
+      <button type="button" class="oauth-btn" onclick="enterApp()">🌐 Continue with Google</button>
+      <button type="button" class="oauth-btn" onclick="enterApp()">📘 Continue with Facebook</button>
     </div>
-
-    <div id="feed"></div>
   </div>
 
-  <!-- SCREEN 4: EXPLORE -->
-  <div id="sec-exp" class="sec">
-    <div style="padding:12px">
-      <input type="text" id="exp-q" class="dark-inp" style="margin:0" placeholder="🔍 Search users, hashtags..." oninput="filterExp()">
+  <!-- HEADER -->
+  <header>
+    <div class="h-brand">Indian Insta</div>
+    <div style="display:flex;gap:14px;font-size:20px">
+
+     
