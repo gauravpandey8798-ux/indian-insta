@@ -9,10 +9,9 @@
   body{background:#050507;color:#fff;padding-bottom:68px}
   .app{max-width:430px;margin:0 auto;background:#000;min-height:100vh;border:1px solid #222;position:relative;overflow-x:hidden}
 
-  /* SCREEN 1 & 2: EXACT PHOTO WELCOME & LOGIN */
   .splash{
     position:fixed;inset:0;max-width:430px;margin:auto;z-index:300;
-    background:linear-gradient(180deg,rgba(48,16,78,0.86) 0%,rgba(145,45,25,0.68) 55%,rgba(0,0,0,0.97) 100%),
+    background:linear-gradient(180deg,rgba(48,16,78,0.88) 0%,rgba(145,45,25,0.7) 55%,rgba(0,0,0,0.97) 100%),
                url('https://picsum.photos') center/cover;
     display:flex;flex-direction:column;justify-content:space-between;padding:42px 24px 32px;text-align:center
   }
@@ -25,7 +24,7 @@
     width:100%;height:100%;border-radius:22px;background:radial-gradient(circle,#2e094d,#050508);
     display:grid;place-items:center;border:3px solid #fff
   }
-  .cam-sq{width:44px;height:44px;border-radius:13px;border:3.5px solid #fff;display:grid;place-items:center;position:relative}
+  .cam-sq{width:44px;height:44px;border-radius:13px;border:3.5px solid #fff;display:grid;place-items:center}
   .cam-c{width:18px;height:18px;border-radius:50%;border:3px solid #ff9933}
   .crown-ic{position:absolute;top:-26px;left:-12px;font-size:34px;transform:rotate(-18deg)}
   .script-logo{
@@ -43,7 +42,6 @@
   }
   .err-msg{color:#ff4b8b;font-size:13px;margin-bottom:10px;min-height:18px;font-weight:600}
 
-  /* TOP HEADER & STORIES */
   header{display:flex;justify-content:space-between;align-items:center;padding:11px 16px;background:#000;border-bottom:1px solid #1c1c1c;position:sticky;top:0;z-index:50}
   .h-brand{font-family:Georgia,serif;font-style:italic;font-size:23px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#ff4b8b,#138808);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
   .stories{display:flex;gap:14px;padding:12px;overflow-x:auto;border-bottom:1px solid #181818;text-align:center;font-size:11px}
@@ -51,7 +49,6 @@
   .ring{width:62px;height:62px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 5px}
   .ring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#111;border:2px solid #000;font-size:24px}
 
-  /* PHOTO-EXACT FULL FEED CARD WITH RIGHT FLOATING ACTIONS */
   .feed-card{position:relative;margin:8px;border-radius:18px;overflow:hidden;background:#111;border:1px solid #222;min-height:380px;display:flex;flex-direction:column;justify-content:space-between}
   .feed-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .feed-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(180deg,rgba(0,0,0,0.7),transparent)}
@@ -81,7 +78,7 @@
 <body>
 
 <div class="app">
-  <!-- SCREEN 1: WELCOME (EXACT PHOTO UI) -->
+  <!-- SCREEN 1: WELCOME -->
   <div id="scr-welcome" class="splash">
     <div style="margin-top:24px">
       <div class="tricolor-ribbon">
@@ -92,12 +89,12 @@
       <p style="color:#f1f1f1;font-size:14px;margin-top:4px">Apna Desh, Apna Social App ❤️</p>
     </div>
     <div>
-      <button type="button" class="btn-orange" onclick="openAuth('signup')">Get Started →</button>
+      <button type="button" class="btn-orange" onclick="openAuth('signup')">Get Started (Sign Up) →</button>
       <p style="margin-top:14px;font-size:16px;font-weight:bold;color:#ff9933;cursor:pointer" onclick="openAuth('login')">Login</p>
     </div>
   </div>
 
-  <!-- SCREEN 2: STRICT PHONE NUMBER + PASSWORD AUTH -->
+  <!-- SCREEN 2: PHONE NUMBER + PASSWORD AUTH -->
   <div id="scr-auth" class="splash" style="display:none;justify-content:center">
     <div>
       <div class="tricolor-ribbon" style="width:76px;height:76px">
@@ -122,7 +119,7 @@
     </div>
   </div>
 
-  <!-- MAIN HEADER -->
+  <!-- HEADER -->
   <header>
     <div class="h-brand">Indian Insta</div>
     <div style="display:flex;align-items:center;gap:12px">
@@ -132,7 +129,7 @@
     </div>
   </header>
 
-  <!-- SCREEN 3: HOME FEED (0 FAKE POSTS - ONLY REAL UPLOADS) -->
+  <!-- SCREEN 3: HOME FEED -->
   <div id="sec-home" class="sec on">
     <div class="stories" id="st-bar">
       <div class="story" onclick="addStory()"><div class="ring"><span>➕</span></div>Your Story</div>
@@ -149,7 +146,7 @@
     <div id="feed-list">
       <div class="empty-state" id="empty-feed">
         अभी कोई पोस्ट नहीं है (0)<br>
-        जब आप या कोई यूज़र फोटो/वीडियो Upload करेगा, तो वह यहाँ दिखेगी। 🇮🇳
+        जब आप फोटो/वीडियो Upload करेंगे, तो वह यहाँ दिखेगी। 🇮🇳
       </div>
     </div>
   </div>
@@ -165,3 +162,9 @@
         <span class="pill">Gaming</span>
       </div>
     </div>
+    <div class="empty-state" id="empty-exp">अभी कोई फोटो अपलोड नहीं हुई है।</div>
+    <div class="grid-3" id="exp-grid"></div>
+  </div>
+
+  <!-- SCREEN 5: REELS -->
+  <div id="sec-reel" class="sec">
