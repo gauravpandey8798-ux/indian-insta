@@ -3,82 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Indian Insta • Apna Desh, Apna Social App</title>
+<title>Indian Insta</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
   body{background:#050507;color:#fff;padding-bottom:65px}
   .app{max-width:430px;margin:0 auto;background:#000;min-height:100vh;border:1px solid #222;position:relative}
-  .splash{position:fixed;inset:0;max-width:430px;margin:auto;z-index:300;background:linear-gradient(180deg,#2e104e,#7a2518 55%,#000);display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px;text-align:center}
-  .logo-box{width:84px;height:84px;margin:0 auto;border-radius:22px;background:linear-gradient(135deg,#ff9933,#fff,#138808);padding:4px}
-  .logo-in{width:100%;height:100%;border-radius:18px;background:#1b0633;display:grid;place-items:center;border:3px solid #fff;font-size:34px}
-  .brand{font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#fff,#ff5e9c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:8px}
-  .btn{width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff7b00,#ff2a6d);cursor:pointer;margin-bottom:10px}
-  .inp{width:100%;padding:12px 15px;border-radius:12px;border:1px solid #333;background:#14141c;color:#fff;font-size:14px;margin-bottom:10px;outline:none}
-  .err{color:#ff4b8b;font-size:13px;margin-bottom:8px;font-weight:bold}
-  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#000;border-bottom:1px solid #222;position:sticky;top:0;z-index:50}
-  .stories{display:flex;gap:12px;padding:12px;overflow-x:auto;border-bottom:1px solid #1a1a1a;text-align:center;font-size:11px}
-  .ring{width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 4px;cursor:pointer}
-  .ring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#111;font-size:22px}
-  .card{position:relative;margin:8px;border-radius:16px;overflow:hidden;background:#111;border:1px solid #222;min-height:360px;display:flex;flex-direction:column;justify-content:space-between}
-  .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .c-top{position:relative;z-index:2;padding:12px;background:linear-gradient(180deg,rgba(0,0,0,0.7),transparent);font-weight:bold;font-size:14px}
-  .c-side{position:absolute;right:12px;bottom:70px;z-index:2;display:flex;flex-direction:column;gap:14px;text-align:center}
-  .s-btn{background:rgba(0,0,0,0.5);border:none;color:#fff;width:40px;height:40px;border-radius:50%;font-size:19px;cursor:pointer}
-  .c-bot{position:relative;z-index:2;padding:12px;background:linear-gradient(0deg,rgba(0,0,0,0.85),transparent);font-size:13.5px}
-  .empty{padding:50px 20px;text-align:center;color:#777;font-size:14px}
-  .chat-box{height:240px;overflow-y:auto;padding:12px;background:#0a0a0e;display:flex;flex-direction:column;gap:8px}
-  .msg{padding:8px 14px;border-radius:15px;max-width:78%;font-size:13.5px;background:#dd2476;align-self:flex-end}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:8px}
-  .grid img{width:100%;aspect-ratio:1/1;object-fit:cover}
-  .pill{padding:6px 12px;border-radius:14px;background:#1a1a22;border:1px solid #333;color:#fff;font-size:12px;cursor:pointer}
+  .scr{position:fixed;inset:0;max-width:430px;margin:auto;z-index:300;background:linear-gradient(180deg,#2e104e,#7a2518 55%,#000);display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px;text-align:center}
+  .brand{font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:bold;color:#ff9933}
+  .btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff7b00,#ff2a6d);cursor:pointer;margin-bottom:10px;text-decoration:none}
+  .inp{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#14141c;color:#fff;font-size:14px;margin-bottom:10px}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #222}
+  .card{margin:10px;border-radius:14px;overflow:hidden;background:#111;border:1px solid #222;padding-bottom:10px}
+  .card img,.card video{width:100%;max-height:380px;object-fit:cover;display:block}
   .sec{display:none}.sec.on{display:block}
-  nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#08080a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:9px 0;z-index:50}
-  nav button{background:none;border:none;color:#888;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
-  nav button span{font-size:20px}
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#08080a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:10px 0}
+  nav button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- WELCOME SCREEN (INLINE CLICKABLE BUTTONS) -->
-  <div id="w-scr" class="splash">
-    <div style="margin-top:20px">
-      <div class="logo-box"><div class="logo-in">👑</div></div>
-      <div class="brand">Indian Insta</div>
-      <p style="color:#eee;font-size:14px;margin-top:4px">Apna Desh, Apna Social App ❤️</p>
-    </div>
+  <!-- WELCOME -->
+  <div id="w" class="scr">
+    <div style="margin-top:30px"><div style="font-size:50px">👑🇮🇳</div><div class="brand">Indian Insta</div><p>Apna Desh, Apna Social App ❤️</p></div>
     <div>
-      <button type="button" class="btn" onclick="document.getElementById('w-scr').style.display='none';document.getElementById('a-scr').style.display='flex';document.getElementById('u-nm-in').style.display='block';document.getElementById('a-h').innerText='Create Account 🇮🇳';document.getElementById('a-btn').innerText='Sign Up';document.getElementById('a-scr').dataset.m='signup'">Get Started (Sign Up) →</button>
-      <p style="margin-top:12px;font-size:16px;font-weight:bold;color:#ff9933;cursor:pointer" onclick="document.getElementById('w-scr').style.display='none';document.getElementById('a-scr').style.display='flex';document.getElementById('u-nm-in').style.display='none';document.getElementById('a-h').innerText='Welcome Back 👋';document.getElementById('a-btn').innerText='Login';document.getElementById('a-scr').dataset.m='login'">Login</p>
+      <button class="btn" onclick="document.getElementById('w').style.display='none';document.getElementById('a').style.display='flex';document.getElementById('nm').style.display='block';document.getElementById('a').dataset.m='s'">Get Started (Sign Up) →</button>
+      <button class="btn" style="background:#222" onclick="document.getElementById('w').style.display='none';document.getElementById('a').style.display='flex';document.getElementById('nm').style.display='none';document.getElementById('a').dataset.m='l'">Login</button>
     </div>
   </div>
 
-  <!-- AUTH SCREEN (PHONE + PASSWORD LOCK) -->
-  <div id="a-scr" data-m="login" class="splash" style="display:none;justify-content:center">
+  <!-- AUTH (PHONE + PASSWORD ONLY) -->
+  <div id="a" data-m="l" class="scr" style="display:none;justify-content:center">
     <div>
-      <div class="brand" style="font-size:32px">👑 Indian Insta</div>
-      <h3 id="a-h" style="margin:8px 0">Welcome Back 👋</h3>
-      <div id="a-err" class="err"></div>
-      <input type="text" id="u-nm-in" class="inp" style="display:none" placeholder="👤 आपका पूरा नाम (Full Name)">
-      <input type="tel" id="u-ph-in" class="inp" maxlength="10" placeholder="📱 10-Digit Phone Number">
-      <input type="password" id="u-pw-in" class="inp" placeholder="🔒 Password (4+ अक्षर)">
-      <button type="button" id="a-btn" class="btn" onclick="var err=document.getElementById('a-err'),ph=document.getElementById('u-ph-in').value.trim(),pw=document.getElementById('u-pw-in').value.trim(),nm=document.getElementById('u-nm-in').value.trim(),m=document.getElementById('a-scr').dataset.m;if(ph.length!==10||isNaN(ph)){err.innerText='⚠️ 10-अंकों का सही Phone Number डालें!';return;}if(pw.length<4){err.innerText='⚠️ Password कम से कम 4 अक्षरों का डालें!';return;}var raw=localStorage.getItem('ii_u_'+ph),ex=raw?JSON.parse(raw):null;if(m==='signup'){if(!nm){err.innerText='⚠️ अपना पूरा नाम लिखें!';return;}if(ex){err.innerText='⚠️ यह नंबर पहले से बना है! Login करें।';return;}var nu={name:nm,phone:ph,pass:pw};localStorage.setItem('ii_u_'+ph,JSON.stringify(nu));localStorage.setItem('ii_ses',ph);document.getElementById('a-scr').style.display='none';document.getElementById('p-nm').innerText=nm;document.getElementById('p-ph').innerText='📱 +91 '+ph;}else{if(!ex){err.innerText='❌ नंबर रजिस्टर्ड नहीं है! पहले Sign Up करें।';return;}if(ex.pass!==pw){err.innerText='❌ गलत Password!';return;}localStorage.setItem('ii_ses',ph);document.getElementById('a-scr').style.display='none';document.getElementById('p-nm').innerText=ex.name;document.getElementById('p-ph').innerText='📱 +91 '+ex.phone;}">Login</button>
-      <p style="margin-top:12px;font-size:13px;color:#ddd">
-        <span style="color:#ff9933;font-weight:bold;cursor:pointer" onclick="var s=document.getElementById('a-scr'),isL=s.dataset.m==='login';s.dataset.m=isL?'signup':'login';document.getElementById('u-nm-in').style.display=isL?'block':'none';document.getElementById('a-h').innerText=isL?'Create Account 🇮🇳':'Welcome Back 👋';document.getElementById('a-btn').innerText=isL?'Sign Up':'Login';document.getElementById('a-err').innerText=''">Switch Login / Sign Up</span>
-      </p>
+      <div class="brand">👑 Indian Insta</div><br>
+      <p id="err" style="color:#ff4b8b;margin-bottom:8px;font-weight:bold"></p>
+      <input id="nm" class="inp" placeholder="👤 आपका पूरा नाम">
+      <input id="ph" class="inp" maxlength="10" placeholder="📱 10-Digit Phone Number">
+      <input id="pw" type="password" class="inp" placeholder="🔒 Password (4+ अक्षर)">
+      <button class="btn" onclick="var e=document.getElementById('err'),p=document.getElementById('ph').value.trim(),w=document.getElementById('pw').value.trim(),n=document.getElementById('nm').value.trim(),m=document.getElementById('a').dataset.m;if(p.length!==10||isNaN(p)){e.innerText='⚠️ 10-अंकों का Phone Number डालें!';return;}if(w.length<4){e.innerText='⚠️ Password 4+ अक्षरों का डालें!';return;}var u=localStorage.getItem('u_'+p);if(m==='s'){if(!n){e.innerText='⚠️ अपना नाम लिखें!';return;}if(u){e.innerText='⚠️ नंबर पहले से बना है, Login करें!';return;}localStorage.setItem('u_'+p,JSON.stringify({n:n,p:p,w:w}));localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=n;}else{if(!u){e.innerText='❌ पहले Sign Up करें!';return;}var d=JSON.parse(u);if(d.w!==w){e.innerText='❌ गलत Password!';return;}localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=d.n;}">Submit & Open App</button>
+      <p style="color:#ff9933;cursor:pointer;margin-top:10px" onclick="var a=document.getElementById('a'),s=a.dataset.m==='l';a.dataset.m=s?'s':'l';document.getElementById('nm').style.display=s?'block':'none';document.getElementById('err').innerText=''">Switch Login / Sign Up</p>
     </div>
   </div>
 
-  <header>
-    <div class="brand" style="font-size:22px;margin:0">Indian Insta</div>
-    <button type="button" class="pill" onclick="localStorage.removeItem('ii_ses');location.reload()">Logout</button>
-  </header>
+  <header><div class="brand" style="font-size:22px">Indian Insta</div><button onclick="localStorage.removeItem('ses');location.reload()" style="background:#222;color:#fff;border:none;padding:5px 10px;border-radius:8px;cursor:pointer">Logout</button></header>
 
   <!-- HOME -->
-  <div id="s-home" class="sec on">
-    <div class="stories" id="st-bar">
-      <div onclick="var t=prompt('अपनी Story लिखें:');if(t)this.parentNode.innerHTML+='<div onclick=\'alert(this.dataset.s)\' data-s=\'Story: '+t+'\' style=\'min-width:62px;cursor:pointer\'><div class=\'ring\'><span>🇮🇳</span></div>Your Story</div>'" style="min-width:62px;cursor:pointer"><div class="ring"><span>➕</span></div>Your Story</div>
-    </div>
-    <div style="padding:10px 12px;border-bottom:1px solid #1a1a1a">
-      <input type="text" id="p-txt" class="inp" placeholder="कुछ लिखें... (#Bharat #IndianInsta)">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <input type="file" id="p-file" accept="image/*,video/*" style="font-size:12px;color:#aaa">
+  <div id="s1" class="sec on" style="padding:10px">
+    <input id="pt" class="inp" placeholder="कुछ लिखें... (#Bharat)">
+    <input type="file" id="pf" accept="image/*,video/*" style="margin-bottom:10px;font-size:12px">
+    <button class="btn" onclick="var t=document.getElementById('pt').value,f=document.getElementById('pf').files.item(0);if(!f){alert('पहले Photo/Video चुनें!');return;}var u=URL.createObjectURL(f),v=f.type.indexOf('video')===0,m=v?'<video src=\''+u+'\' controls></video>':'<img src=\''+u+'\'>',n=document.getElementById('unm').innerText;document.getElementById('ef').style.display='none';document.getElementById('fd').insertAdjacentHTML('afterbegin','<div class=\'card\'><div style=\'padding:10px;font-weight:bold\'>🇮🇳 '+n+'</div>'+m+'<div style=\'padding:10px\'><button onclick=\'this.innerText=this.dataset.l==\"1\"?\"🤍 0\":\"❤️ 1\";this.dataset.l=this.dataset.l==\"1\"?\"0\":\"1\"\' style=\'background:none;border:none;color:#fff;font-size:18px;cursor:pointer\'>🤍 0</button> <span style=\'margin-left:10px\'>'+t+'</span></div></div>');document.getElementById('cp').innerText=Number(document.getElementById('cp').innerText)+1;document.getElementById('pt').value='';document.getElementById('pf').value=''">Upload Post</button>
+    <div id="fd"><p id="ef" style="text-align:center;color:#777;padding:40px">अभी कोई पोस्ट नहीं है (0)</p></div>
+  </div>
+
+  <!-- CHAT -->
+  <div id="s2" class="sec" style="padding:12px">
+    <h3>💬 Live Chat</h3>
+    <div id="cb" style="height:240px;overflow-y:auto;border:1px solid #222;border-radius:10px;padding:10px;margin:10px 0"><p id="ec" style="color:#777;text-align:center">अभी कोई मैसेज नहीं है (0)</p></div>
+    <input id="mi" class="inp" placeholder="Message लिखें...">
+    <button class="btn" onclick="var i=document.getElementById('mi');if(!i.value)return;document.getElementById('ec').style.display='none';document.getElementById('cb').innerHTML+='<div style=\'background:#dd2476;padding:8px 12px;border-radius:12px;margin-bottom:6px\'>'+i.value+'</div>';i.value=''">Send</button>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="s3" class="sec" style="padding:16px">
+    <h2 id="unm">User</h2>
+    <p style="color:#888;margin:8px 0">Posts: <b id="cp">0</b> • Followers: <b>0</b> • Following: <b>0</b></p>
+  </div>
+</div>
+
+<nav>
+  <button onclick="document.getElementById('s1').style.display='block';document.getElementById('s2').style.display='none';document.getElementById('s3').style.display='none'">🏠 Home</button>
+  <button onclick="document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='block';document.getElementById('s3').style.display='none'">💬 Chat</button>
+  <button onclick="document.getElementById('s1').style.display='none';document.getElementById('s2').style.display='none';document.getElementById('s3').style.display='block'">👤 Profile</button>
+</nav>
+
+<script>
+  var s=localStorage.getItem('ses'),u=s?localStorage.getItem('u_'+s):null;
+  if(u){document.getElementById('w').style.display='none';document.getElementById('unm').innerText=JSON.parse(u).n;}
+</script>
+</body>
+</html>
