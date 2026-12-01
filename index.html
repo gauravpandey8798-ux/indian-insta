@@ -15,11 +15,15 @@
   .otp-box{background:rgba(19,136,8,0.25);border:1px solid #22c55e;color:#4ade80;padding:8px;border-radius:10px;font-size:13px;margin-bottom:10px;display:none}
   header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1f1f1f;background:#000;position:sticky;top:0;z-index:50}
 
-  /* 7 STORIES BAR */
+  /* 7 VIDEO/PHOTO STORIES BAR */
   .stories{display:flex;gap:12px;padding:12px;overflow-x:auto;border-bottom:1px solid #1a1a1a;text-align:center;font-size:11px}
   .st-item{min-width:64px;cursor:pointer}
   .ring{width:60px;height:60px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 4px}
-  .ring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#111;font-size:22px}
+  .ring span,.ring img{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#111;font-size:22px;object-fit:cover}
+
+  /* STORY VIEWER POPUP */
+  .st-modal{display:none;position:fixed;inset:0;max-width:430px;margin:auto;background:rgba(0,0,0,0.95);z-index:400;flex-direction:column;justify-content:space-between;padding:16px}
+  .st-media{width:100%;max-height:72vh;border-radius:14px;object-fit:contain;margin:auto}
 
   /* FEED POST CARD */
   .card{margin:10px;border-radius:16px;overflow:hidden;background:#111;border:1px solid #222}
@@ -80,10 +84,11 @@
     <button type="button" class="pill" onclick="localStorage.removeItem('ses');location.reload()">Logout</button>
   </header>
 
-  <!-- HOME (7 STORIES + CLEAN UPLOAD) -->
+  <!-- HOME (7 VIDEO/PHOTO STORIES + POST UPLOAD) -->
   <div id="s1" class="sec on">
+    <input type="file" id="st-file" accept="video/*,image/*" style="display:none" onchange="uploadStoryMedia(event)">
     <div class="stories" id="st-bar" data-cnt="0">
-      <div class="st-item" onclick="createStory()">
+      <div class="st-item" onclick="pickStoryFile()">
         <div class="ring"><span>➕</span></div>
         <div id="st-lbl">Story (0/7)</div>
       </div>
@@ -143,6 +148,16 @@
   </div>
 </div>
 
+<!-- STORY VIDEO/PHOTO VIEWER POPUP -->
+<div id="st-view" class="st-modal">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <b id="st-v-title">Story</b>
+    <button type="button" class="pill" onclick="closeStory()">✕ बंद करें</button>
+  </div>
+  <div id="st-v-body" style="display:grid;place-items:center;flex:1"></div>
+  <p id="st-v-cap" style="text-align:center;color:#eee;font-size:14px;padding-bottom:10px"></p>
+</div>
+
 <nav>
   <button type="button" onclick="go('s1')"><span>🏠</span>Home</button>
   <button type="button" onclick="go('s-exp')"><span>🔍</span>Search</button>
@@ -152,24 +167,3 @@
 </nav>
 
 <script>
-  var ses = localStorage.getItem('ses'), uRaw = ses ? localStorage.getItem('u_' + ses) : null;
-  if (uRaw) {
-    var uObj = JSON.parse(uRaw);
-    document.getElementById('w').style.display = 'none';
-    document.getElementById('unm').innerText = uObj.n;
-    document.getElementById('uph').innerText = '📱 +91 ' + uObj.p;
-  }
-
-  function openAuth(m) {
-    var a = document.getElementById('a');
-    a.dataset.m = m;
-    document.getElementById('w').style.display = 'none';
-    a.style.display = 'flex';
-    document.getElementById('nm').style.display = m === 's' ? 'block' : 'none';
-    document.getElementById('otp-area').style.display = m === 's' ? 'block' : 'none';
-    document.getElementById('pw-area').style.display = m === 'l' ? 'block' : 'none';
-    document.getElementById('otp-msg').style.display = 'none';
-    document.getElementById('err').innerText = '';
-  }
-
-  function toggleMode() {
