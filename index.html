@@ -14,10 +14,8 @@
   body.dark {
     --bg: #000000; --card: #121212; --text: #f5f5f5; --sub: #a8a8a8; --brd: #262626;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 65px; }
-
-  /* Instagram Style Top Header */
   header {
     background: var(--card); border-bottom: 1px solid var(--brd);
     padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
@@ -27,61 +25,31 @@
     font-family: 'Georgia', serif; font-style: italic; font-size: 24px; font-weight: bold;
     background: var(--ig-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .top-btns { display: flex; align-items: center; gap: 10px; }
+  .top-btns { display: flex; align-items: center; gap: 8px; }
   .icon-btn, select {
     background: transparent; border: 1px solid var(--brd); color: var(--text);
     padding: 5px 9px; border-radius: 16px; cursor: pointer; font-size: 13px;
   }
-
-  /* Main Feed Container */
   .app-wrap { max-width: 500px; margin: 0 auto; background: var(--card); min-height: 100vh; border-left: 1px solid var(--brd); border-right: 1px solid var(--brd); }
   .section { display: none; }
   .section.active { display: block; }
-
-  /* Stories Bar */
-  .stories {
-    display: flex; gap: 14px; overflow-x: auto; padding: 14px 12px;
-    border-bottom: 1px solid var(--brd); scrollbar-width: none;
-  }
-  .stories::-webkit-scrollbar { display: none; }
+  .stories { display: flex; gap: 14px; overflow-x: auto; padding: 14px 12px; border-bottom: 1px solid var(--brd); }
   .story { text-align: center; min-width: 68px; font-size: 12px; cursor: pointer; }
-  .ring {
-    width: 64px; height: 64px; border-radius: 50%; background: var(--ig-grad);
-    padding: 3px; margin: 0 auto 5px; transition: transform 0.2s;
-  }
-  .ring:active { transform: scale(0.92); }
-  .ring span {
-    display: grid; place-items: center; background: var(--card);
-    width: 100%; height: 100%; border-radius: 50%; font-size: 26px; border: 2px solid var(--card);
-  }
-
-  /* Create Post */
+  .ring { width: 64px; height: 64px; border-radius: 50%; background: var(--ig-grad); padding: 3px; margin: 0 auto 5px; }
+  .ring span { display: grid; place-items: center; background: var(--card); width: 100%; height: 100%; border-radius: 50%; font-size: 26px; border: 2px solid var(--card); }
   .create-box { padding: 12px; border-bottom: 1px solid var(--brd); }
-  .inp {
-    width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--brd);
-    background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 8px; outline: none;
-  }
+  .inp { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--brd); background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 8px; outline: none; }
   .btn-blue { background: var(--blue); color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
   .btn-gray { background: var(--bg); color: var(--text); border: 1px solid var(--brd); padding: 6px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
-
-  /* Instagram Post Card */
   .post { border-bottom: 1px solid var(--brd); padding-bottom: 10px; }
   .post-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; }
   .user-info { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
   .mini-dp { width: 34px; height: 34px; border-radius: 50%; background: var(--tri); display: grid; place-items: center; font-size: 16px; border: 1px solid var(--brd); }
   .v-tick { color: var(--blue); font-size: 14px; }
-
-  .media-box {
-    position: relative; width: 100%; min-height: 300px; background: var(--tri);
-    display: grid; place-items: center; font-size: 70px; cursor: pointer; overflow: hidden; user-select: none;
-  }
-  .media-box img, .media-box video { width: 100%; max-height: 450px; object-fit: cover; display: block; }
-  .big-heart {
-    position: absolute; font-size: 85px; opacity: 0; transform: scale(0.5);
-    transition: all 0.3s ease; pointer-events: none;
-  }
+  .media-box { position: relative; width: 100%; min-height: 280px; background: var(--tri); display: grid; place-items: center; font-size: 70px; cursor: pointer; overflow: hidden; }
+  .media-box img, .media-box video { width: 100%; max-height: 440px; object-fit: cover; display: block; }
+  .big-heart { position: absolute; font-size: 85px; opacity: 0; transform: scale(0.5); transition: all 0.3s ease; pointer-events: none; }
   .big-heart.pop { opacity: 0.95; transform: scale(1.2); }
-
   .actions-bar { display: flex; justify-content: space-between; padding: 10px 12px 6px; font-size: 22px; }
   .left-acts { display: flex; gap: 14px; }
   .act-btn { background: none; border: none; color: var(--text); font-size: 22px; cursor: pointer; }
@@ -90,56 +58,36 @@
   .com-list { padding: 4px 12px; font-size: 13px; color: var(--sub); }
   .add-com { display: flex; gap: 8px; padding: 6px 12px 2px; }
   .add-com input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 13px; outline: none; }
-
-  /* Explore Grid */
   .tags-row { padding: 10px 12px; display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--brd); }
   .pill { background: var(--bg); border: 1px solid var(--brd); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
   .creator-card { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--brd); }
   .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 8px; }
-  .grid-item { aspect-ratio: 1/1; background: var(--tri); display: grid; place-items: center; font-size: 32px; cursor: pointer; overflow: hidden; }
+  .grid-item { aspect-ratio: 1/1; background: var(--tri); display: grid; place-items: center; font-size: 32px; overflow: hidden; }
   .grid-item img { width: 100%; height: 100%; object-fit: cover; }
-
-  /* Reels */
-  .reel {
-    position: relative; height: 520px; background: #111; color: #fff;
-    margin: 10px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
-  }
+  .reel { position: relative; height: 480px; background: #111; color: #fff; margin: 10px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
   .reel-bg { position: absolute; inset: 0; display: grid; place-items: center; font-size: 75px; background: linear-gradient(180deg, rgba(255,153,51,0.35), rgba(0,0,0,0.85)); }
   .reel-meta { position: relative; z-index: 2; max-width: 80%; }
   .reel-side { position: absolute; right: 12px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 16px; text-align: center; }
   .reel-side button { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
-
-  /* Chat / DM */
   .dm-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--brd); cursor: pointer; }
-  .chat-box { height: 260px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+  .chat-box { height: 240px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
   .bubble { padding: 9px 14px; border-radius: 18px; max-width: 75%; font-size: 14px; }
   .bubble.me { background: var(--blue); color: #fff; align-self: flex-end; }
   .bubble.them { background: var(--card); border: 1px solid var(--brd); align-self: flex-start; }
-
-  /* Profile */
   .prof-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px; }
   .prof-dp { width: 80px; height: 80px; border-radius: 50%; background: var(--ig-grad); padding: 3px; }
   .prof-dp span { display: grid; place-items: center; width: 100%; height: 100%; background: var(--card); border-radius: 50%; font-size: 36px; }
   .prof-stats { display: flex; gap: 22px; text-align: center; font-size: 14px; }
-
-  /* Bottom Nav */
-  nav.b-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; max-width: 500px; margin: 0 auto;
-    background: var(--card); border-top: 1px solid var(--brd);
-    display: flex; justify-content: space-around; padding: 10px 0; z-index: 100;
-  }
+  nav.b-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 500px; margin: 0 auto; background: var(--card); border-top: 1px solid var(--brd); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
   nav.b-nav button { background: none; border: none; color: var(--sub); font-size: 22px; cursor: pointer; }
   nav.b-nav button.active { color: var(--text); transform: scale(1.1); }
-
-  /* Story Modal */
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 300; place-items: center; padding: 16px; }
-  .story-card { width: 100%; max-width: 360px; height: 520px; border-radius: 16px; background: var(--tri); color: #111; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  .story-card { width: 100%; max-width: 360px; height: 500px; border-radius: 16px; background: var(--tri); color: #111; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
 </style>
 </head>
 <body>
 
 <div class="app-wrap">
-  <!-- TOP BAR -->
   <header>
     <div class="logo">Indian Insta 🇮🇳</div>
     <div class="top-btns">
@@ -156,29 +104,28 @@
     </div>
   </header>
 
-  <!-- 1. HOME FEED -->
   <div id="tab-home" class="section active">
     <div class="stories" id="story-bar">
-      <div class="story" onclick="newStory()">
-        <div class="ring"><span>➕</span></div>
-        <div>Your Story</div>
-      </div>
-      <div class="story" onclick="openStory('Rahul', 'जय हिन्द! 🇮🇳 भारत की डिजिटल क्रांति।', 148)">
-        <div class="ring"><span>😊</span></div>
-        <div>Rahul</div>
-      </div>
-      <div class="story" onclick="openStory('Aman', 'आज का क्रिकेट मैच कौन जीत रहा है? 🏏', 112)">
-        <div class="ring"><span>😎</span></div>
-        <div>Aman</div>
-      </div>
-      <div class="story" onclick="openStory('Priya', 'त्योहार की तैयारियां शुरू ✨🪔', 240)">
-        <div class="ring"><span>🌟</span></div>
-        <div>Priya</div>
-      </div>
-      <div class="story" onclick="openStory('Neha', 'नया देसी गाना सुनें 🎶', 195)">
-        <div class="ring"><span>🎵</span></div>
-        <div>Neha</div>
-      </div>
+      <div class="story" onclick="newStory()"><div class="ring"><span>➕</span></div><div>Your Story</div></div>
+      <div class="story" onclick="openStory('Rahul', 'जय हिन्द! 🇮🇳 भारत की डिजिटल क्रांति।', 148)"><div class="ring"><span>😊</span></div><div>Rahul</div></div>
+      <div class="story" onclick="openStory('Aman', 'आज का क्रिकेट मैच कौन जीत रहा है? 🏏', 112)"><div class="ring"><span>😎</span></div><div>Aman</div></div>
+      <div class="story" onclick="openStory('Priya', 'त्योहार की तैयारियां शुरू ✨🪔', 240)"><div class="ring"><span>🌟</span></div><div>Priya</div></div>
+      <div class="story" onclick="openStory('Neha', 'नया देसी गाना सुनें 🎶', 195)"><div class="ring"><span>🎵</span></div><div>Neha</div></div>
     </div>
 
-    <!-- New Post Creator -->
+    <div class="create-box">
+      <input type="text" id="cap-in" class="inp" placeholder="मन की बात लिखें... (#Bharat #IndianInsta)">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <input type="file" id="file-in" accept="image/*,video/*" style="font-size:12px;">
+        <button class="btn-blue" onclick="shareNewPost()">Share Post</button>
+      </div>
+    </div>
+    <div id="feed"></div>
+  </div>
+
+  <div id="tab-explore" class="section">
+    <div style="padding:12px;">
+      <input type="text" id="exp-search" class="inp" style="margin:0;" placeholder="🔍 Search Indian Creators or #Hashtags..." oninput="renderCreators()">
+    </div>
+    <div class="tags-row">
+      <span class="pill" onclick="pickTag('#Bharat')">#Bharat</span>
