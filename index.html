@@ -5,128 +5,138 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Indian Insta • Apna Desh, Apna Social App</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-  body{background:#050507;color:#fff;padding-bottom:65px}
-  .app{max-width:430px;margin:auto;background:#000;min-height:100vh;border:1px solid #222;position:relative}
-  .splash{position:fixed;inset:0;max-width:430px;margin:auto;z-index:300;background:linear-gradient(180deg,rgba(45,18,75,0.85),rgba(120,40,30,0.65),#000),url('https://unsplash.com') center/cover;display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px;text-align:center}
-  .badge{width:80px;height:80px;margin:0 auto;border-radius:22px;background:linear-gradient(135deg,#ff9933,#fff,#138808);padding:4px;position:relative}
-  .badge-in{width:100%;height:100%;border-radius:18px;background:#1a0836;display:grid;place-items:center;font-size:34px;border:2px solid #fff}
-  .brand{font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#fff,#ff5e9c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:8px}
-  .btn-g{width:100%;padding:13px;border:none;border-radius:15px;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff512f,#dd2476);cursor:pointer}
-  .inp{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #333;background:#141418;color:#fff;font-size:14px;margin-bottom:10px}
-  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#000;border-bottom:1px solid #222;position:sticky;top:0;z-index:50}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  body{background:#050507;color:#fff;padding-bottom:68px}
+  .app{max-width:430px;margin:0 auto;background:#000;min-height:100vh;border:1px solid #222;position:relative}
+
+  /* Pure CSS Target Navigation (100% Clickable Always) */
+  .screen{display:none}
+  .screen:target{display:block}
+  body:not(:has(.screen:target)) #welcome{display:flex}
+
+  /* Welcome & Login Screens */
+  .splash{
+    min-height:100vh;
+    background:linear-gradient(180deg,rgba(45,18,75,0.85) 0%,rgba(120,40,30,0.65) 55%,rgba(0,0,0,0.96) 100%),
+               url('https://unsplash.com') center/cover;
+    flex-direction:column;justify-content:space-between;padding:42px 24px 32px;text-align:center
+  }
+  #login:target{display:flex;justify-content:center}
+  .logo-badge{width:88px;height:88px;margin:0 auto;border-radius:24px;background:linear-gradient(135deg,#ff9933,#fff,#138808);padding:5px;position:relative}
+  .logo-inner{width:100%;height:100%;border-radius:20px;background:radial-gradient(circle,#2a0845,#000);display:grid;place-items:center;border:3px solid #fff}
+  .cam-ring{width:38px;height:38px;border-radius:50%;border:4px solid #ff9933;display:grid;place-items:center}
+  .cam-dot{width:12px;height:12px;border-radius:50%;background:#138808}
+  .crown{position:absolute;top:-24px;left:-10px;font-size:32px;transform:rotate(-18deg)}
+  .brand{font-family:Georgia,serif;font-style:italic;font-size:38px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#fff,#ff5e9c);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-top:10px}
+  .btn-link{
+    display:block;width:100%;padding:14px;border-radius:16px;font-size:16px;font-weight:bold;color:#fff;text-decoration:none;text-align:center;
+    background:linear-gradient(90deg,#ff7b00,#ff2a6d);box-shadow:0 6px 20px rgba(255,80,50,0.45);cursor:pointer
+  }
+  .inp{width:100%;padding:13px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.2);background:rgba(15,15,25,0.85);color:#fff;font-size:14px;margin-bottom:12px;outline:none}
+
+  /* Main App Layout */
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#000;border-bottom:1px solid #1f1f1f;position:sticky;top:0;z-index:50}
+  .h-brand{font-family:Georgia,serif;font-style:italic;font-size:23px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#ff4b8b,#138808);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
   .stories{display:flex;gap:14px;padding:12px;overflow-x:auto;border-bottom:1px solid #1a1a1a;text-align:center;font-size:11px}
-  .ring{width:60px;height:60px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 4px;cursor:pointer}
-  .ring img,.ring span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#111}
+  .story{min-width:64px;cursor:pointer}
+  .ring{width:62px;height:62px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 5px}
+  .ring img,.ring span{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#111;border:2px solid #000}
+
   .post{border-bottom:1px solid #1a1a1a;padding-bottom:12px}
-  .p-media{width:100%;min-height:300px;background:#111;display:grid;place-items:center}
-  .p-media img,.p-media video{width:100%;max-height:420px;object-fit:cover}
+  .p-head{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13.5px;font-weight:600}
+  .p-dp{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid #ff9933}
+  .p-media img{width:100%;max-height:430px;object-fit:cover;display:block}
   .act{background:none;border:none;color:#fff;font-size:21px;cursor:pointer;margin-right:14px}
-  .reel{position:relative;height:500px;margin:8px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
-  .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.8)}
-  .chat-row{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #1a1a1a;cursor:pointer}
+
+  .reel-card{position:relative;height:520px;margin:8px;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+  .reel-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.85)}
+
+  .chat-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #1a1a1a;cursor:pointer}
+  .c-av{width:46px;height:46px;border-radius:50%;object-fit:cover;margin-right:12px}
   .chat-win{height:200px;overflow-y:auto;padding:12px;background:#09090d;display:flex;flex-direction:column;gap:8px}
-  .msg{padding:8px 14px;border-radius:16px;max-width:78%;font-size:13.5px}
-  .me{background:#dd2476;align-self:flex-end}.them{background:#1f1f26;align-self:flex-start}
-  .call-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
-  .call-grid img{width:100%;height:140px;object-fit:cover;border-radius:12px;border:1px solid #333}
+  .msg{padding:9px 14px;border-radius:16px;max-width:78%;font-size:13.5px}
+  .me{background:linear-gradient(90deg,#ff512f,#dd2476);align-self:flex-end}
+  .them{background:#1c1c24;align-self:flex-start}
+  .call-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+  .call-grid img{width:100%;height:150px;object-fit:cover;border-radius:14px;border:1px solid #333}
+
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:8px}
   .grid-3 img{width:100%;aspect-ratio:1/1;object-fit:cover}
-  .sec{display:none}.sec.on{display:block}
-  nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#08080a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:10px 0;z-index:50}
-  nav button{background:none;border:none;color:#999;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
-  nav button span{font-size:20px}
+  .pill{padding:6px 13px;border-radius:16px;background:#1a1a22;border:1px solid #333;color:#fff;font-size:12px;cursor:pointer}
+
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#08080a;border-top:1px solid #1f1f1f;display:flex;justify-content:space-around;padding:9px 0;z-index:50}
+  nav a{color:#aaa;text-decoration:none;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}
+  nav a span{font-size:20px}
 </style>
 </head>
 <body>
+
 <div class="app">
-  <!-- WELCOME SCREEN -->
-  <div id="w-scr" class="splash">
+  <!-- SCREEN 1: WELCOME -->
+  <div id="welcome" class="screen splash">
     <div style="margin-top:20px">
-      <div class="badge"><div class="badge-in">👑</div></div>
+      <div class="logo-badge">
+        <div class="crown">👑</div>
+        <div class="logo-inner"><div class="cam-ring"><div class="cam-dot"></div></div></div>
+      </div>
       <div class="brand">Indian Insta</div>
-      <p style="font-size:14px;color:#eee">Apna Desh, Apna Social App ❤️</p>
+      <p style="color:#f1f1f1;font-size:14px;margin-top:4px">Apna Desh, Apna Social App ❤️</p>
     </div>
     <div>
-      <button type="button" class="btn-g" onclick="document.getElementById('w-scr').style.display='none'">Get Started →</button>
-      <p style="margin-top:14px;color:#ff9933;font-weight:bold;cursor:pointer" onclick="document.getElementById('w-scr').style.display='none';document.getElementById('l-scr').style.display='flex'">Login</p>
+      <a href="#home" class="btn-link">Get Started →</a>
+      <a href="#login" style="display:inline-block;margin-top:16px;font-size:16px;font-weight:bold;color:#ff9933;text-decoration:none">Login</a>
     </div>
   </div>
 
-  <!-- LOGIN SCREEN -->
-  <div id="l-scr" class="splash" style="display:none;justify-content:center">
+  <!-- SCREEN 2: LOGIN -->
+  <div id="login" class="screen splash">
     <div>
-      <div class="brand" style="font-size:32px">👑 Indian Insta</div>
-      <p style="color:#ccc;font-size:13px;margin:8px 0 18px">Welcome Back 👋 Login to continue</p>
-      <input type="text" id="l-name" class="inp" placeholder="📱 Phone Number / Name">
+      <div class="logo-badge" style="width:74px;height:74px">
+        <div class="crown" style="font-size:26px;top:-18px">👑</div>
+        <div class="logo-inner"><div class="cam-ring" style="width:30px;height:30px"><div class="cam-dot"></div></div></div>
+      </div>
+      <div class="brand" style="font-size:32px">Indian Insta</div>
+      <h3 style="margin-top:8px">Welcome Back 👋</h3>
+      <p style="color:#ccc;font-size:12.5px;margin-bottom:16px">Login to continue</p>
+      <input type="text" id="l-user" class="inp" placeholder="📱 Phone Number / Email">
       <input type="password" class="inp" placeholder="🔒 Password">
-      <button type="button" class="btn-g" onclick="if(document.getElementById('l-name').value)document.getElementById('u-nm').innerText=document.getElementById('l-name').value;document.getElementById('l-scr').style.display='none'">Login</button>
-      <button type="button" class="inp" style="margin-top:12px;cursor:pointer" onclick="document.getElementById('l-scr').style.display='none'">🌐 Continue with Google</button>
+      <a href="#home" class="btn-link" onclick="if(document.getElementById('l-user').value)document.getElementById('u-nm').innerText=document.getElementById('l-user').value">Login</a>
+      <p style="font-size:12px;color:#bbb;margin:12px 0">OR</p>
+      <a href="#home" class="inp" style="display:block;text-decoration:none">🌐 Continue with Google</a>
+      <a href="#home" class="inp" style="display:block;text-decoration:none">📘 Continue with Facebook</a>
     </div>
   </div>
 
-  <header>
-    <div class="brand" style="font-size:22px;margin:0">👑 Indian Insta</div>
-    <div style="font-size:20px;display:flex;gap:14px">
-      <span style="cursor:pointer" onclick="alert('❤️ Riya liked your post!')">🤍</span>
-      <span style="cursor:pointer" onclick="tab('chat')">💬</span>
-    </div>
-  </header>
+  <!-- SCREEN 3: HOME FEED -->
+  <div id="home" class="screen">
+    <header>
+      <div class="h-brand">Indian Insta</div>
+      <div style="display:flex;gap:14px;font-size:20px">
+        <span style="cursor:pointer" onclick="alert('❤️ Riya और Aman ने आपकी पोस्ट Like की!')">🤍</span>
+        <a href="#chat" style="text-decoration:none">💬</a>
+      </div>
+    </header>
 
-  <div id="s-home" class="sec on">
-    <div class="stories" id="st-row">
-      <div onclick="var t=prompt('Story लिखें:');if(t)this.parentNode.innerHTML+='<div onclick=\'alert(this.dataset.m)\' data-m=\''+t+'\'><div class=\'ring\'><span>🇮🇳</span></div>You</div>'"><div class="ring"><span>➕</span></div>Your Story</div>
-      <div onclick="alert('Riya Story: Proud to be Indian ❤️🇮🇳 (248 Views)')"><div class="ring"><img src="https://unsplash.com"></div>Riya</div>
-      <div onclick="alert('Aman Story: Dream Big ❤️🇮🇳 (185 Views)')"><div class="ring"><img src="https://unsplash.com"></div>Aman</div>
-      <div onclick="alert('Sneha Story: Vande Mataram 🎶 (310 Views)')"><div class="ring"><img src="https://unsplash.com"></div>Sneha</div>
+    <div class="stories" id="st-bar">
+      <div class="story" onclick="var t=prompt('अपनी Story लिखें:');if(t)this.parentNode.innerHTML+='<div class=\'story\' onclick=\'alert(this.dataset.m)\' data-m=\''+t+'\'><div class=\'ring\'><span>🇮🇳</span></div>You</div>'"><div class="ring"><span>➕</span></div>Your Story</div>
+      <div class="story" onclick="alert('Riya Story: Proud to be Indian ❤️🇮🇳 (248 Views)')"><div class="ring"><img src="https://unsplash.com"></div>Riya</div>
+      <div class="story" onclick="alert('Aman Story: Dream Big ❤️🇮🇳 (185 Views)')"><div class="ring"><img src="https://unsplash.com"></div>Aman</div>
+      <div class="story" onclick="alert('Sneha Story: Vande Mataram 🎶✨ (310 Views)')"><div class="ring"><img src="https://unsplash.com"></div>Sneha</div>
     </div>
 
     <div style="padding:10px 12px;border-bottom:1px solid #1a1a1a">
-      <input type="text" id="p-txt" class="inp" placeholder="कुछ लिखें... (#VandeMataram #Bharat)">
+      <input type="text" id="p-txt" class="inp" style="margin-bottom:8px" placeholder="कुछ लिखें... (#VandeMataram #Bharat)">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <input type="file" id="p-img" accept="image/*" style="font-size:12px;color:#aaa">
-        <button type="button" class="btn-g" style="width:auto;padding:8px 16px;font-size:13px" onclick="addP()">Post करें</button>
+        <button type="button" class="btn-link" style="width:auto;padding:8px 18px;font-size:13px;border:none" onclick="addPost()">Post करें</button>
       </div>
     </div>
 
     <div id="feed">
       <div class="post">
-        <div style="padding:10px 14px;font-weight:bold;font-size:14px">🇮🇳 indian_insta_official ☑️</div>
+        <div class="p-head"><img class="p-dp" src="https://unsplash.com"><span>indian_insta_official <span style="color:#38bdf8">☑️</span></span></div>
         <div class="p-media"><img src="https://unsplash.com"></div>
         <div style="padding:10px 14px 4px">
           <button type="button" class="act" onclick="this.innerText=this.dataset.l=='1'?'🤍 458':'❤️ 459';this.dataset.l=this.dataset.l=='1'?'0':'1'">🤍 458</button>
-          <button type="button" class="act" onclick="alert('🔗 लिंक कॉपी हो गया!')">📤</button>
+          <button type="button" class="act" onclick="alert('🔗 पोस्ट लिंक कॉपी हो गया!')">📤</button>
         </div>
-        <div style="padding:2px 14px;font-size:13.5px"><b>indian_insta_official</b> Proud to be Indian ❤️🇮🇳 • 🎵 Vande Mataram</div>
-      </div>
-    </div>
-  </div>
-
-  <div id="s-exp" class="sec" style="padding:10px">
-    <input type="text" class="inp" placeholder="🔍 Search users, hashtags...">
-    <div class="grid-3">
-      <img src="https://unsplash.com">
-      <img src="https://unsplash.com">
-      <img src="https://unsplash.com">
-      <img src="https://unsplash.com">
-      <img src="https://unsplash.com">
-      <img src="https://unsplash.com">
-    </div>
-  </div>
-
-  <div id="s-reel" class="sec">
-    <div class="reel">
-      <img src="https://unsplash.com">
-      <div style="position:relative;z-index:2">
-        <b>@indian_insta_official ☑️</b>
-        <p style="font-size:13px;margin:4px 0">Dream Big ❤️🇮🇳 #IndianInsta</p>
-        <small>🎵 Arijit Singh • Vande Mataram</small>
-      </div>
-      <div style="position:absolute;right:14px;bottom:24px;z-index:2;display:flex;flex-direction:column;gap:14px">
-        <button type="button" class="act" style="margin:0" onclick="this.innerText=this.dataset.l=='1'?'🤍':'❤️';this.dataset.l=this.dataset.l=='1'?'0':'1'">🤍</button>
-        <button type="button" class="act" style="margin:0" onclick="alert('🔗 Reel लिंक कॉपी!')">📤</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="s-chat" class="sec">
