@@ -5,37 +5,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Indian Insta • Apna Desh, Apna Social App</title>
 <style>
-  *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-  body{background:#050507;color:#fff;padding-bottom:65px}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+  body{background:#050507;color:#fff;padding-bottom:68px}
   .app{max-width:430px;margin:0 auto;background:#000;min-height:100vh;border:1px solid #222;position:relative}
   .scr{position:fixed;inset:0;max-width:430px;margin:auto;z-index:300;background:linear-gradient(180deg,#2e104e,#7a2518 55%,#000);display:flex;flex-direction:column;justify-content:space-between;padding:40px 24px;text-align:center}
-  .brand{font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:bold;color:#ff9933}
-  .btn{display:block;width:100%;padding:14px;border:none;border-radius:14px;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff7b00,#ff2a6d);cursor:pointer;margin-bottom:10px}
-  .inp{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#14141c;color:#fff;font-size:14px;margin-bottom:10px;outline:none}
+  .brand{font-family:Georgia,serif;font-style:italic;font-size:36px;font-weight:bold;background:linear-gradient(90deg,#ff9933,#fff,#ff5e9c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .btn{display:block;width:100%;padding:13px;border:none;border-radius:14px;font-size:15px;font-weight:bold;color:#fff;background:linear-gradient(90deg,#ff7b00,#ff2a6d);cursor:pointer;margin-bottom:10px}
+  .inp{width:100%;padding:12px 14px;border-radius:12px;border:1px solid #333;background:#14141c;color:#fff;font-size:14px;margin-bottom:10px;outline:none}
   .otp-box{background:rgba(19,136,8,0.25);border:1px solid #22c55e;color:#4ade80;padding:8px;border-radius:10px;font-size:13px;margin-bottom:10px;display:none}
-  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #222}
+  header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #1f1f1f;background:#000;position:sticky;top:0;z-index:50}
 
   /* 7 STORIES BAR */
   .stories{display:flex;gap:12px;padding:12px;overflow-x:auto;border-bottom:1px solid #1a1a1a;text-align:center;font-size:11px}
   .st-item{min-width:64px;cursor:pointer}
-  .ring{width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 4px}
-  .ring span,.ring img{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#111;font-size:22px;object-fit:cover}
+  .ring{width:60px;height:60px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:2.5px;margin:0 auto 4px}
+  .ring span{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#111;font-size:22px}
 
-  .card{margin:10px;border-radius:14px;overflow:hidden;background:#111;border:1px solid #222;padding-bottom:10px}
-  .card img,.card video{width:100%;max-height:380px;object-fit:cover;display:block}
+  /* FEED POST CARD */
+  .card{margin:10px;border-radius:16px;overflow:hidden;background:#111;border:1px solid #222}
+  .c-head{padding:10px 14px;font-weight:bold;font-size:14px;display:flex;justify-content:space-between}
+  .c-media img,.c-media video{width:100%;max-height:420px;object-fit:cover;display:block}
+  .c-act{padding:10px 14px 4px;display:flex;gap:14px;align-items:center}
+  .lk-btn{background:none;border:none;color:#fff;font-size:18px;cursor:pointer;font-weight:bold}
+  .c-cap{padding:4px 14px 12px;font-size:13.5px;color:#eee}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:10px}
+  .grid img{width:100%;aspect-ratio:1/1;object-fit:cover}
+  .pill{padding:6px 12px;border-radius:14px;background:#1a1a22;border:1px solid #333;color:#fff;font-size:12px;cursor:pointer}
   .sec{display:none}.sec.on{display:block}
-  nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#08080a;border-top:1px solid #222;display:flex;justify-content:space-around;padding:10px 0}
-  nav button{background:none;border:none;color:#aaa;font-size:12px;cursor:pointer}
+  nav{position:fixed;bottom:0;left:0;right:0;max-width:430px;margin:auto;background:#08080a;border-top:1px solid #1f1f1f;display:flex;justify-content:space-around;padding:9px 0;z-index:50}
+  nav button{background:none;border:none;color:#888;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+  nav button span{font-size:19px}
 </style>
 </head>
 <body>
 <div class="app">
   <!-- 1. WELCOME SCREEN -->
   <div id="w" class="scr">
-    <div style="margin-top:30px"><div style="font-size:50px">👑🇮🇳</div><div class="brand">Indian Insta</div><p>Apna Desh, Apna Social App ❤️</p></div>
+    <div style="margin-top:30px"><div style="font-size:50px">👑🇮🇳</div><div class="brand">Indian Insta</div><p style="color:#ddd;margin-top:4px">Apna Desh, Apna Social App ❤️</p></div>
     <div>
-      <button class="btn" onclick="document.getElementById('w').style.display='none';document.getElementById('a').style.display='flex';document.getElementById('nm').style.display='block';document.getElementById('otp-area').style.display='block';document.getElementById('pw-area').style.display='none';document.getElementById('a').dataset.m='s'">Get Started (Sign Up) →</button>
-      <button class="btn" style="background:#222" onclick="document.getElementById('w').style.display='none';document.getElementById('a').style.display='flex';document.getElementById('nm').style.display='none';document.getElementById('otp-area').style.display='none';document.getElementById('pw-area').style.display='block';document.getElementById('a').dataset.m='l'">Login</button>
+      <button type="button" class="btn" onclick="openAuth('s')">Get Started (Sign Up) →</button>
+      <button type="button" class="btn" style="background:#222" onclick="openAuth('l')">Login</button>
     </div>
   </div>
 
@@ -50,42 +60,116 @@
       <input id="ph" class="inp" maxlength="10" placeholder="📱 10-Digit Phone Number">
 
       <div id="otp-area">
-        <button class="btn" style="background:#15803d" onclick="var e=document.getElementById('err'),p=document.getElementById('ph').value.trim(),n=document.getElementById('nm').value.trim();if(!n){e.innerText='⚠️ पहले अपना नाम लिखें!';return;}if(p.length!==10||isNaN(p)){e.innerText='⚠️ 10-अंकों का Phone Number डालें!';return;}if(localStorage.getItem('u_'+p)){e.innerText='⚠️ यह नंबर पहले से रजिस्टर्ड है! नीचे से Login करें।';return;}var code=Math.floor(1000+Math.random()*9000);document.getElementById('a').dataset.otp=code;e.innerText='';var om=document.getElementById('otp-msg');om.style.display='block';om.innerText='📩 +91 '+p+' पर आपका OTP है: '+code;document.getElementById('otp-in').style.display='block';document.getElementById('v-btn').style.display='block'">Send OTP 📲</button>
+        <button type="button" class="btn" style="background:#15803d" onclick="sendOTP()">Send OTP 📲</button>
         <input id="otp-in" class="inp" maxlength="4" style="display:none" placeholder="🔢 4-Digit OTP दर्ज करें">
-        <button id="v-btn" class="btn" style="display:none" onclick="var e=document.getElementById('err'),inCode=document.getElementById('otp-in').value.trim(),realCode=document.getElementById('a').dataset.otp;if(inCode!==realCode){e.innerText='❌ गलत OTP! सही OTP डालें।';return;}e.innerText='';document.getElementById('otp-msg').innerText='✅ OTP Verified! अब अपना Password बनाएं';document.getElementById('otp-area').style.display='none';document.getElementById('pw-area').style.display='block'">Verify OTP ✓</button>
+        <button type="button" id="v-btn" class="btn" style="display:none" onclick="verifyOTP()">Verify OTP ✓</button>
       </div>
 
       <div id="pw-area" style="display:none">
         <input id="pw" type="password" class="inp" placeholder="🔒 Password (कम से कम 4 अक्षर)">
-        <button class="btn" onclick="var e=document.getElementById('err'),p=document.getElementById('ph').value.trim(),w=document.getElementById('pw').value.trim(),n=document.getElementById('nm').value.trim(),m=document.getElementById('a').dataset.m;if(p.length!==10||isNaN(p)){e.innerText='⚠️ 10-अंकों का Phone Number डालें!';return;}if(w.length<4){e.innerText='⚠️ Password 4+ अक्षरों का डालें!';return;}var u=localStorage.getItem('u_'+p);if(m==='s'){localStorage.setItem('u_'+p,JSON.stringify({n:n,p:p,w:w}));localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=n;}else{if(!u){e.innerText='❌ नंबर रजिस्टर्ड नहीं है! पहले Sign Up करें।';return;}var d=JSON.parse(u);if(d.w!==w){e.innerText='❌ गलत Password!';return;}localStorage.setItem('ses',p);document.getElementById('a').style.display='none';document.getElementById('unm').innerText=d.n;}">Submit & Open App</button>
+        <button type="button" class="btn" onclick="finishAuth()">Submit & Open App</button>
       </div>
 
-      <p style="color:#ff9933;cursor:pointer;margin-top:10px;font-size:13px" onclick="var a=document.getElementById('a'),isL=a.dataset.m==='l';a.dataset.m=isL?'s':'l';document.getElementById('nm').style.display=isL?'block':'none';document.getElementById('otp-area').style.display=isL?'block':'none';document.getElementById('pw-area').style.display=isL?'none':'block';document.getElementById('otp-msg').style.display='none';document.getElementById('err').innerText=''">Switch Login / Sign Up</p>
+      <p style="color:#ff9933;cursor:pointer;margin-top:10px;font-size:13px" onclick="toggleMode()">Switch Login / Sign Up</p>
     </div>
   </div>
 
   <!-- HEADER -->
-  <header><div class="brand" style="font-size:22px">Indian Insta</div><button onclick="localStorage.removeItem('ses');location.reload()" style="background:#222;color:#fff;border:none;padding:5px 10px;border-radius:8px;cursor:pointer">Logout</button></header>
+  <header>
+    <div class="brand" style="font-size:22px">Indian Insta</div>
+    <button type="button" class="pill" onclick="localStorage.removeItem('ses');location.reload()">Logout</button>
+  </header>
 
-  <!-- HOME (UP TO 7 STORIES + 0 FAKE DATA) -->
+  <!-- HOME (7 STORIES + CLEAN UPLOAD) -->
   <div id="s1" class="sec on">
     <div class="stories" id="st-bar" data-cnt="0">
-      <div class="st-item" onclick="var bar=document.getElementById('st-bar'),c=Number(bar.dataset.cnt);if(c>=7){alert('⚠️ आप एक बार में अधिकतम 7 Stories ही लगा सकते हैं!');return;}var t=prompt('Story '+(c+1)+'/7 के लिए अपना संदेश लिखें:');if(!t)return;c++;bar.dataset.cnt=c;document.getElementById('st-lbl').innerText='Story ('+c+'/7)';bar.insertAdjacentHTML('beforeend','<div class=\'st-item\' onclick=\'alert(this.dataset.s)\' data-s=\'Story '+c+': '+t+'\'><div class=\'ring\'><span>🇮🇳</span></div>Story '+c+'</div>')">
+      <div class="st-item" onclick="createStory()">
         <div class="ring"><span>➕</span></div>
         <div id="st-lbl">Story (0/7)</div>
       </div>
     </div>
 
-    <div style="padding:10px">
-      <input id="pt" class="inp" placeholder="कुछ लिखें... (#Bharat)">
-      <input type="file" id="pf" accept="image/*,video/*" style="margin-bottom:10px;font-size:12px">
-      <button class="btn" onclick="var t=document.getElementById('pt').value,f=document.getElementById('pf').files.item(0);if(!f){alert('पहले Photo/Video चुनें!');return;}var u=URL.createObjectURL(f),v=f.type.indexOf('video')===0,m=v?'<video src=\''+u+'\' controls></video>':'<img src=\''+u+'\'>',n=document.getElementById('unm').innerText;document.getElementById('ef').style.display='none';document.getElementById('fd').insertAdjacentHTML('afterbegin','<div class=\'card\'><div style=\'padding:10px;font-weight:bold\'>🇮🇳 '+n+'</div>'+m+'<div style=\'padding:10px\'><button onclick=\'this.innerText=this.dataset.l==\"1\"?\"🤍 0\":\"❤️ 1\";this.dataset.l=this.dataset.l==\"1\"?\"0\":\"1\"\' style=\'background:none;border:none;color:#fff;font-size:18px;cursor:pointer\'>🤍 0</button> <span style=\'margin-left:10px\'>'+t+'</span></div></div>');document.getElementById('cp').innerText=Number(document.getElementById('cp').innerText)+1;document.getElementById('pt').value='';document.getElementById('pf').value=''">Upload Post</button>
-      <div id="fd"><p id="ef" style="text-align:center;color:#777;padding:40px">अभी कोई पोस्ट नहीं है (0)</p></div>
+    <div style="padding:12px;border-bottom:1px solid #1a1a1a">
+      <input id="pt" class="inp" placeholder="कुछ लिखें... (#Bharat #IndianInsta)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <input type="file" id="pf" accept="image/*,video/*" style="font-size:12px;color:#aaa">
+        <button type="button" class="btn" style="width:auto;padding:9px 18px;margin:0;font-size:13px" onclick="createPost()">Upload Post</button>
+      </div>
     </div>
+
+    <div id="fd"><p id="ef" style="text-align:center;color:#777;padding:45px 15px">अभी कोई पोस्ट नहीं है (0)<br>ऊपर से फोटो या वीडियो चुनकर Upload करें। 🇮🇳</p></div>
+  </div>
+
+  <!-- SEARCH / EXPLORE -->
+  <div id="s-exp" class="sec" style="padding:12px">
+    <input class="inp" placeholder="🔍 Search users, hashtags...">
+    <p id="e-exp" style="text-align:center;color:#777;padding:40px">अभी कोई फोटो अपलोड नहीं हुई है (0)।</p>
+    <div class="grid" id="exp-g"></div>
+  </div>
+
+  <!-- REELS -->
+  <div id="s-reel" class="sec">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #222">
+      <b>Reels</b>
+      <input type="file" id="rf" accept="video/*" style="display:none" onchange="createReel(event)">
+      <button type="button" class="pill" style="background:#dd2476;border:none" onclick="document.getElementById('rf').click()">+ Upload Reel</button>
+    </div>
+    <div id="rl"><p id="er" style="text-align:center;color:#777;padding:45px">अभी कोई Reel अपलोड नहीं हुई है (0)।</p></div>
   </div>
 
   <!-- CHAT -->
   <div id="s2" class="sec" style="padding:12px">
     <h3>💬 Live Chat</h3>
-    <div id="cb" style="height:240px;overflow-y:auto;border:1px solid #222;border-radius:10px;padding:10px;margin:10px 0"><p id="ec" style="color:#777;text-align:center">अभी कोई मैसेज नहीं है (0)</p></div>
-    <input id="mi" class="inp" placeholder="Message लिखें...">
+    <div id="cb" style="height:240px;overflow-y:auto;border:1px solid #222;border-radius:10px;padding:10px;margin:10px 0"><p id="ec" style="color:#777;text-align:center;padding-top:80px">अभी कोई मैसेज नहीं है (0)</p></div>
+    <div style="display:flex;gap:8px">
+      <input id="mi" class="inp" style="margin:0" placeholder="Message लिखें...">
+      <button type="button" class="btn" style="width:auto;padding:0 18px;margin:0" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="s3" class="sec" style="padding:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="width:70px;height:70px;border-radius:50%;border:3px solid #dd2476;display:grid;place-items:center;font-size:30px">🇮🇳</div>
+      <div style="display:flex;gap:16px;text-align:center">
+        <div><b id="cp">0</b><br><small style="color:#888">Posts</small></div>
+        <div><b>0</b><br><small style="color:#888">Followers</small></div>
+        <div><b>0</b><br><small style="color:#888">Following</small></div>
+      </div>
+    </div>
+    <h3 id="unm">User</h3>
+    <p id="uph" style="font-size:12px;color:#888;margin:4px 0 12px"></p>
+    <div class="grid" id="prof-g"></div>
+  </div>
+</div>
+
+<nav>
+  <button type="button" onclick="go('s1')"><span>🏠</span>Home</button>
+  <button type="button" onclick="go('s-exp')"><span>🔍</span>Search</button>
+  <button type="button" onclick="go('s-reel')"><span>🎬</span>Reels</button>
+  <button type="button" onclick="go('s2')"><span>💬</span>Chat</button>
+  <button type="button" onclick="go('s3')"><span>👤</span>Profile</button>
+</nav>
+
+<script>
+  var ses = localStorage.getItem('ses'), uRaw = ses ? localStorage.getItem('u_' + ses) : null;
+  if (uRaw) {
+    var uObj = JSON.parse(uRaw);
+    document.getElementById('w').style.display = 'none';
+    document.getElementById('unm').innerText = uObj.n;
+    document.getElementById('uph').innerText = '📱 +91 ' + uObj.p;
+  }
+
+  function openAuth(m) {
+    var a = document.getElementById('a');
+    a.dataset.m = m;
+    document.getElementById('w').style.display = 'none';
+    a.style.display = 'flex';
+    document.getElementById('nm').style.display = m === 's' ? 'block' : 'none';
+    document.getElementById('otp-area').style.display = m === 's' ? 'block' : 'none';
+    document.getElementById('pw-area').style.display = m === 'l' ? 'block' : 'none';
+    document.getElementById('otp-msg').style.display = 'none';
+    document.getElementById('err').innerText = '';
+  }
+
+  function toggleMode() {
