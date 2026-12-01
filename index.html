@@ -1,72 +1,246 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Indian Insta</title>
+<title>Indian Insta - Apna Desh, Apna Social App</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#f4f4f4;color:#222}
-header{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #ddd}
-.logo{font-size:27px;font-weight:bold;color:#e1306c}
-nav a{margin-left:15px;text-decoration:none;color:#333;font-weight:bold}
-.container{max-width:600px;margin:25px auto;padding:10px}
-.welcome{text-align:center;padding:25px}
-.welcome h1{color:#e1306c;margin-bottom:10px}
-.stories{display:flex;gap:15px;overflow-x:auto;background:white;padding:18px;border-radius:12px;margin-bottom:20px}
-.story{text-align:center;min-width:65px;font-size:13px}
-.circle{width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,orange,#e1306c,#833ab4);padding:4px;margin:auto auto 7px}
-.circle span{display:grid;place-items:center;background:white;width:100%;height:100%;border-radius:50%;font-size:25px}
-.post{background:white;border-radius:12px;margin-bottom:22px;overflow:hidden}
-.post-head{padding:15px;font-weight:bold}
-.photo{height:280px;display:grid;place-items:center;font-size:85px;background:linear-gradient(135deg,#ff9933,white,#138808)}
-.post-actions{padding:15px;font-size:24px}
-.post-actions button{border:0;background:none;font-size:27px;cursor:pointer;margin-right:12px}
-.caption{padding:0 15px 18px}
-footer{text-align:center;padding:25px;color:#777}
+  :root {
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --text: #222222;
+    --subtext: #666666;
+    --border: #e0e0e0;
+    --primary: #e1306c;
+    --tricolor: linear-gradient(135deg, #ff9933, #ffffff, #138808);
+  }
+  body.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #f1f1f1;
+    --subtext: #aaaaaa;
+    --border: #333333;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 75px; transition: 0.3s; }
+
+  /* Header */
+  header {
+    background: var(--card);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo { font-size: 22px; font-weight: bold; color: var(--primary); display: flex; align-items: center; gap: 6px; }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  select.lang-select {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 5px 8px;
+    border-radius: 15px;
+    font-size: 13px;
+  }
+
+  /* Container & Sections */
+  .container { max-width: 600px; margin: 15px auto; padding: 0 12px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Stories */
+  .stories {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    background: var(--card);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .story { text-align: center; min-width: 65px; font-size: 12px; cursor: pointer; }
+  .circle {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: linear-gradient(45deg, #ff9933, #e1306c, #138808);
+    padding: 3px; margin: 0 auto 6px;
+  }
+  .circle span {
+    display: grid; place-items: center; background: var(--card);
+    width: 100%; height: 100%; border-radius: 50%; font-size: 24px;
+  }
+
+  /* Create Post Box */
+  .card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+  }
+  .input-box {
+    width: 100%; padding: 10px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg);
+    color: var(--text); margin-bottom: 10px; font-size: 14px;
+  }
+  .btn-primary {
+    background: var(--primary); color: #fff; border: none;
+    padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: bold;
+  }
+  .btn-outline {
+    background: transparent; color: var(--text); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 13px;
+  }
+
+  /* Feed Posts */
+  .post { background: var(--card); border-radius: 12px; margin-bottom: 18px; border: 1px solid var(--border); overflow: hidden; }
+  .post-head { padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
+  .badge { color: #1da1f2; font-size: 15px; margin-left: 4px; }
+  .post-media {
+    min-height: 240px; display: grid; place-items: center;
+    background: var(--tricolor); font-size: 55px; color: #222; position: relative;
+  }
+  .post-media img, .post-media video { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+  .post-actions { padding: 10px 15px; display: flex; gap: 15px; font-size: 20px; align-items: center; }
+  .post-actions button { background: none; border: none; color: var(--text); font-size: 20px; cursor: pointer; }
+  .caption { padding: 0 15px 12px; font-size: 14px; }
+  .comments-box { padding: 0 15px 12px; font-size: 13px; color: var(--subtext); }
+  .comment-row { display: flex; gap: 6px; padding: 8px 15px 14px; }
+
+  /* Reels */
+  .reel-card {
+    background: #000; color: #fff; border-radius: 14px; height: 440px;
+    position: relative; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 20px; margin-bottom: 16px; overflow: hidden;
+  }
+  .reel-bg {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 60px; background: linear-gradient(180deg, rgba(255,153,51,0.4), rgba(19,136,8,0.6));
+    z-index: 1;
+  }
+  .reel-info { position: relative; z-index: 2; }
+  .reel-actions { position: absolute; right: 15px; bottom: 25px; z-index: 2; display: flex; flex-direction: column; gap: 15px; }
+  .reel-actions button { background: rgba(0,0,0,0.5); color: #fff; border: none; padding: 10px; border-radius: 50%; cursor: pointer; font-size: 18px; }
+
+  /* Explore & Creators */
+  .tag-pill {
+    display: inline-block; background: var(--bg); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 20px; margin: 4px; font-size: 13px; cursor: pointer;
+  }
+  .creator-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+
+  /* Chat */
+  .chat-list-item { display: flex; justify-content: space-between; padding: 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .chat-window { height: 240px; overflow-y: auto; background: var(--bg); padding: 10px; border-radius: 8px; margin: 10px 0; display: flex; flex-direction: column; gap: 8px; }
+  .msg { padding: 8px 12px; border-radius: 12px; max-width: 75%; font-size: 14px; }
+  .msg.me { background: var(--primary); color: #fff; align-self: flex-end; }
+  .msg.other { background: var(--card); border: 1px solid var(--border); align-self: flex-start; }
+
+  /* Profile */
+  .profile-top { display: flex; align-items: center; gap: 18px; margin-bottom: 15px; }
+  .avatar-lg { width: 75px; height: 75px; border-radius: 50%; background: var(--tricolor); display: grid; place-items: center; font-size: 34px; border: 3px solid var(--primary); }
+  .stats { display: flex; gap: 20px; text-align: center; }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--card); border-top: 1px solid var(--border);
+    display: flex; justify-content: space-around; padding: 10px 0; z-index: 100;
+  }
+  nav.bottom-nav button {
+    background: none; border: none; color: var(--subtext);
+    font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer;
+  }
+  nav.bottom-nav button.active { color: var(--primary); font-weight: bold; }
+  nav.bottom-nav button span { font-size: 20px; }
+
+  /* Modal */
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    z-index: 200; place-items: center; padding: 15px;
+  }
+  .modal-content { background: var(--card); color: var(--text); padding: 20px; border-radius: 14px; width: 100%; max-width: 400px; position: relative; }
 </style>
 </head>
 <body>
+
 <header>
-<div class="logo">🇮🇳 Indian Insta</div>
-<nav>
-<a href="#">Home</a>
-<a href="#">Explore</a>
-<a href="#">Profile</a>
-</nav>
+  <div class="logo">🇮🇳 <span id="app-title">Indian Insta</span></div>
+  <div class="top-actions">
+    <select class="lang-select" onchange="changeLang(this.value)" title="भाषा चुनें">
+      <option value="hi">हिंदी</option>
+      <option value="en">English</option>
+      <option value="mr">मराठी</option>
+      <option value="bn">বাংলা</option>
+      <option value="ta">தமிழ்</option>
+      <option value="te">తెలుగు</option>
+      <option value="gu">ગુજરાતી</option>
+      <option value="pa">ਪੰਜਾਬੀ</option>
+    </select>
+    <button class="icon-btn" onclick="openNotifications()">🔔 <span id="notif-count">3</span></button>
+    <button class="icon-btn" onclick="toggleDarkMode()">🌙</button>
+  </div>
 </header>
+
 <div class="container">
-<div class="welcome">
-<h1>Welcome to Indian Insta</h1>
-<p>Apna Desh, Apna Social App ❤️</p>
-</div>
-<div class="stories">
-<div class="story"><div class="circle"><span>➕</span></div>Your Story</div>
-<div class="story"><div class="circle"><span>😊</span></div>Rahul</div>
-<div class="story"><div class="circle"><span>😎</span></div>Aman</div>
-<div class="story"><div class="circle"><span>🌟</span></div>Priya</div>
-<div class="story"><div class="circle"><span>🎵</span></div>Neha</div>
-</div>
-<div class="post">
-<div class="post-head">🇮🇳 Indian Creator</div>
-<div class="photo">🇮🇳</div>
-<div class="post-actions">
-<button onclick="likePost(this)">♡</button>
-<button>💬</button>
-<button>↗</button>
-</div>
-<div class="caption">
-<b>Welcome to Indian Insta!</b>
-<p>Share • Connect • Grow ❤️</p>
-</div>
-</div>
-</div>
-<footer>© 2026 Indian Insta | Apna Desh, Apna Social App</footer>
-<script>
-function likePost(button){
-button.textContent=button.textContent==="♡"?"❤️":"♡";
-}
-</script>
-</body>
-</html>
+
+  <div id="sec-home" class="section active">
+    <div style="text-align:center; margin-bottom:12px;">
+      <p id="tagline" style="color:var(--subtext); font-size:14px;">अपना देश, अपना सोशल ऐप ❤️</p>
+    </div>
+
+    <div class="stories" id="stories-bar">
+      <div class="story" onclick="addStory()">
+        <div class="circle"><span>➕</span></div>
+        <div>Your Story</div>
+      </div>
+      <div class="story" onclick="viewStory('Rahul', 'जय हिन्द! 🇮🇳 आज का मौसम शानदार है।', 142)">
+        <div class="circle"><span>😊</span></div>
+        <div>Rahul</div>
+      </div>
+      <div class="story" onclick="viewStory('Aman', 'क्रिकेट मैच देखने कौन-कौन तैयार है? 🏏', 98)">
+        <div class="circle"><span>😎</span></div>
+        <div>Aman</div>
+      </div>
+      <div class="story" onclick="viewStory('Priya', 'नई रंगोली डिज़ाइन कैसी लगी? ✨', 215)">
+        <div class="circle"><span>🌟</span></div>
+        <div>Priya</div>
+      </div>
+      <div class="story" onclick="viewStory('Neha', 'नया भारतीय संगीत सुनें 🎵', 176)">
+        <div class="circle"><span>🎵</span></div>
+        <div>Neha</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <input type="text" id="post-caption" class="input-box" placeholder="कुछ लिखें... (#Bharat #DesiVibes)">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <input type="file" id="post-file" accept="image/*,video/*" style="font-size:12px;">
+        <button class="btn-primary" onclick="createPost()">Post करें</button>
+      </div>
+    </div>
+
+    <div id="feed-list"></div>
+  </div>
+
+  <div id="sec-explore" class="section">
+    <div class="card">
+      <input type="text" id="search-input" class="input-box" placeholder="🔍 Creators या #Hashtags खोजें..." oninput="filterExplore()">
+      <h4 style="margin: 8px 0;">🔥 Indian Trending & Hashtags</h4>
+      <div>
+        <span class="tag-pill" onclick="quickTag('#Bharat')">#Bharat</span>
+        <span class="tag-pill" onclick="quickTag('#IndianCreators')">#IndianCreators</span>
+        <span class="tag-pill" onclick="quickTag('#CricketIndia')">#CricketIndia</span>
