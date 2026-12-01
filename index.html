@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Indian Insta 🇮🇳</title>
+<title>Indian Insta</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
   body{background:#fafafa;color:#222;padding-bottom:65px}
@@ -19,7 +19,7 @@
   .ring{width:58px;height:58px;border-radius:50%;background:linear-gradient(45deg,#ff9933,#e1306c,#138808);padding:3px;margin:0 auto 4px}
   .ring span{background:#fff;color:#111;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-size:24px}
   .box{padding:12px;border-bottom:1px solid #ddd}
-  input[type="text"]{width:100%;padding:9px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px}
+  .inp{width:100%;padding:9px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px}
   .post{border-bottom:1px solid #ddd;padding-bottom:10px}
   .p-head{padding:10px 14px;font-weight:bold;display:flex;justify-content:space-between}
   .p-media{min-height:220px;background:linear-gradient(135deg,#ff9933,#fff,#138808);display:grid;place-items:center;font-size:60px;color:#111}
@@ -53,7 +53,7 @@
       <div class="story" onclick="openStory('Priya ☑️','नया देसी गाना सुनें 🎵',210)"><div class="ring"><span>🌟</span></div><div>Priya</div></div>
     </div>
     <div class="box">
-      <input type="text" id="p-txt" placeholder="कुछ लिखें... (#Bharat #IndianInsta)">
+      <input type="text" id="p-txt" class="inp" placeholder="कुछ लिखें... (#Bharat)">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <input type="file" id="p-pic" accept="image/*,video/*" style="font-size:12px">
         <button type="button" class="btn" onclick="createPost()">Post करें</button>
@@ -83,7 +83,7 @@
       <div class="msg me">जय हिन्द! यह ऐप बहुत शानदार है 🇮🇳❤️</div>
     </div>
     <div style="display:flex;gap:6px">
-      <input type="text" id="m-in" style="margin:0" placeholder="मैसेज लिखें...">
+      <input type="text" id="m-in" class="inp" style="margin:0" placeholder="मैसेज लिखें...">
       <button type="button" class="btn" onclick="sendMsg()">भेजें</button>
     </div>
   </div>
@@ -114,7 +114,7 @@
 
 <script>
   var rLiked = false;
-  var posts = [{id:1, user:"Gaurav Pandey ☑️", text:"जय हिन्द! Indian Insta पर आपका स्वागत है 🇮🇳 #Bharat", url:"", type:"tri", likes:108, liked:false, com:["शानदार ऐप! 🔥"]}];
+  var posts = new Array({id:1, user:"Gaurav Pandey ☑️", text:"जय हिन्द! Indian Insta पर आपका स्वागत है 🇮🇳 #Bharat", url:"", type:"tri", likes:108, liked:false, com:new Array("शानदार ऐप! 🔥")});
 
   function render() {
     var f = document.getElementById("feed"); f.innerHTML = "";
@@ -126,7 +126,7 @@
         '<div class="p-media">'+m+'</div><div class="p-act"><button type="button" onclick="likeP('+p.id+')">'+(p.liked?'❤️':'🤍')+' '+p.likes+'</button>' +
         '<button type="button" onclick="alert(\'🔗 लिंक कॉपी हो गया!\')">📤</button></div><div style="padding:4px 14px"><b>'+p.user+'</b> '+p.text+'</div>' +
         '<div style="padding:4px 14px;font-size:13px;color:#666">'+c+'</div>' +
-        '<div style="display:flex;gap:6px;padding:6px 14px"><input type="text" id="cm-'+p.id+'" style="margin:0;padding:7px" placeholder="कमेंट लिखें...">' +
+        '<div style="display:flex;gap:6px;padding:6px 14px"><input type="text" id="cm-'+p.id+'" class="inp" style="margin:0;padding:7px" placeholder="कमेंट लिखें...">' +
         '<button type="button" class="btn" onclick="addC('+p.id+')">Post</button></div></div>';
     }
   }
@@ -134,11 +134,11 @@
   function createPost() {
     var t = document.getElementById("p-txt").value.trim();
     var fi = document.getElementById("p-pic");
-    var file = fi.files && fi.files.length > 0 ? fi.files.item(0) : null;
+    var file = fi.files.item(0);
     if (!t && !file) { alert("कृपया कुछ लिखें या फोटो/वीडियो चुनें!"); return; }
     var url = file ? URL.createObjectURL(file) : "";
     var type = file ? (file.type.indexOf("video") === 0 ? "video" : "image") : "tri";
-    posts.unshift({id:Date.now(), user:document.getElementById("u-name").innerText, text:t||"नई पोस्ट 🇮🇳", url:url, type:type, likes:1, liked:true, com:[]});
+    posts.unshift({id:Date.now(), user:document.getElementById("u-name").innerText, text:t||"नई पोस्ट 🇮🇳", url:url, type:type, likes:1, liked:true, com:new Array()});
     document.getElementById("p-txt").value = ""; fi.value = ""; render();
   }
 
@@ -166,3 +166,4 @@
   function openStory(u, t, v) {
     document.getElementById("st-u").innerText = u;
     document.getElementById("st-t").innerText = t;
+    document.getElementById("st-v").innerText = "👁️ " + (v+1) + " Views";
