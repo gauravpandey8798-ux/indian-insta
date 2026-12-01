@@ -7,123 +7,73 @@
 <style>
   :root {
     --bg: #fafafa; --card: #ffffff; --text: #262626; --sub: #8e8e8e;
-    --brd: #dbdbdb; --pri: #e1306c; --blue: #0095f6;
-    --ig: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    --brd: #dbdbdb; --blue: #0095f6;
+    --ig: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
     --tri: linear-gradient(135deg, #ff9933, #ffffff, #138808);
   }
-  body.dark {
-    --bg: #000000; --card: #121212; --text: #f5f5f5; --sub: #a8a8a8; --brd: #262626;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  body.dark { --bg: #000; --card: #121212; --text: #f5f5f5; --sub: #aaa; --brd: #262626; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 65px; }
-
-  #login-screen {
-    position: fixed; inset: 0; background: var(--bg); z-index: 500;
-    display: grid; place-items: center; padding: 20px;
-  }
-  .login-box {
-    background: var(--card); border: 1px solid var(--brd); border-radius: 16px;
-    padding: 28px 22px; width: 100%; max-width: 380px; text-align: center;
-  }
 
   header {
     background: var(--card); border-bottom: 1px solid var(--brd);
     padding: 10px 16px; display: flex; justify-content: space-between; align-items: center;
     position: sticky; top: 0; z-index: 100; max-width: 500px; margin: 0 auto;
   }
-  .logo {
-    font-family: 'Georgia', serif; font-style: italic; font-size: 23px; font-weight: bold;
-    background: var(--ig); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .top-btns { display: flex; align-items: center; gap: 8px; }
-  .icon-btn, select {
-    background: transparent; border: 1px solid var(--brd); color: var(--text);
-    padding: 5px 9px; border-radius: 16px; cursor: pointer; font-size: 13px;
-  }
+  .logo { font-family: Georgia, serif; font-style: italic; font-size: 22px; font-weight: bold; color: #dc2743; }
+  .top-btns { display: flex; gap: 8px; }
+  .icon-btn, select { background: transparent; border: 1px solid var(--brd); color: var(--text); padding: 5px 9px; border-radius: 15px; cursor: pointer; font-size: 13px; }
 
   .app-wrap { max-width: 500px; margin: 0 auto; background: var(--card); min-height: 100vh; border-left: 1px solid var(--brd); border-right: 1px solid var(--brd); }
   .section { display: none; }
   .section.active { display: block; }
 
   .stories { display: flex; gap: 14px; overflow-x: auto; padding: 14px 12px; border-bottom: 1px solid var(--brd); }
-  .story { text-align: center; min-width: 68px; font-size: 12px; cursor: pointer; }
-  .ring { width: 64px; height: 64px; border-radius: 50%; background: var(--ig); padding: 3px; margin: 0 auto 5px; }
-  .ring span { display: grid; place-items: center; background: var(--card); width: 100%; height: 100%; border-radius: 50%; font-size: 26px; border: 2px solid var(--card); }
+  .story { text-align: center; min-width: 66px; font-size: 12px; cursor: pointer; }
+  .ring { width: 62px; height: 62px; border-radius: 50%; background: var(--ig); padding: 3px; margin: 0 auto 5px; }
+  .ring span { display: grid; place-items: center; background: var(--card); width: 100%; height: 100%; border-radius: 50%; font-size: 25px; }
 
   .create-box { padding: 12px; border-bottom: 1px solid var(--brd); }
-  .inp { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--brd); background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 8px; outline: none; }
-  .btn-blue { background: var(--blue); color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
-  .btn-gray { background: var(--bg); color: var(--text); border: 1px solid var(--brd); padding: 6px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; }
-  .f-bw { filter: grayscale(100%); }
-  .f-sepia { filter: sepia(80%); }
-  .f-warm { filter: contrast(115%) saturate(135%); }
-
-  .poll-card { margin: 12px; padding: 14px; border: 1px solid var(--brd); border-radius: 12px; background: var(--bg); }
-  .poll-opt {
-    display: flex; justify-content: space-between; padding: 9px 12px; margin-top: 8px;
-    border: 1px solid var(--brd); border-radius: 8px; background: var(--card); cursor: pointer; font-size: 13px; font-weight: 600;
-  }
+  .inp { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--brd); background: var(--bg); color: var(--text); font-size: 14px; margin-bottom: 8px; }
+  .btn-blue { background: var(--blue); color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  .btn-gray { background: var(--bg); color: var(--text); border: 1px solid var(--brd); padding: 6px 12px; border-radius: 8px; cursor: pointer; }
 
   .post { border-bottom: 1px solid var(--brd); padding-bottom: 10px; }
-  .post-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; }
-  .user-info { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
-  .mini-dp { width: 34px; height: 34px; border-radius: 50%; background: var(--tri); display: grid; place-items: center; font-size: 16px; border: 1px solid var(--brd); }
-  .v-tick { color: var(--blue); font-size: 14px; }
-  .media-box { position: relative; width: 100%; min-height: 280px; background: var(--tri); display: grid; place-items: center; font-size: 70px; cursor: pointer; overflow: hidden; }
-  .media-box img, .media-box video { width: 100%; max-height: 440px; object-fit: cover; display: block; }
-  .big-heart { position: absolute; font-size: 85px; opacity: 0; transform: scale(0.5); transition: all 0.3s ease; pointer-events: none; }
-  .big-heart.pop { opacity: 0.95; transform: scale(1.2); }
-  .actions-bar { display: flex; justify-content: space-between; padding: 10px 12px 6px; font-size: 22px; }
-  .left-acts { display: flex; gap: 14px; }
-  .act-btn { background: none; border: none; color: var(--text); font-size: 22px; cursor: pointer; }
-  .likes-txt { padding: 0 12px; font-weight: 600; font-size: 14px; margin-bottom: 4px; }
-  .cap-txt { padding: 0 12px; font-size: 14px; line-height: 1.4; }
+  .post-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font-weight: bold; font-size: 14px; }
+  .media-box { width: 100%; min-height: 260px; background: var(--tri); display: grid; place-items: center; font-size: 65px; color: #111; }
+  .media-box img, .media-box video { width: 100%; max-height: 420px; object-fit: cover; display: block; }
+  .actions-bar { display: flex; justify-content: space-between; padding: 10px 12px 4px; }
+  .act-btn { background: none; border: none; color: var(--text); font-size: 22px; cursor: pointer; margin-right: 12px; }
+  .likes-txt, .cap-txt { padding: 2px 12px; font-size: 14px; }
   .com-list { padding: 4px 12px; font-size: 13px; color: var(--sub); }
-  .add-com { display: flex; gap: 8px; padding: 6px 12px 2px; }
-  .add-com input { flex: 1; border: none; background: transparent; color: var(--text); font-size: 13px; outline: none; }
+  .add-com { display: flex; gap: 8px; padding: 6px 12px; }
+  .add-com input { flex: 1; border: none; background: transparent; color: var(--text); outline: none; }
 
-  .tags-row { padding: 10px 12px; display: flex; gap: 8px; overflow-x: auto; border-bottom: 1px solid var(--brd); }
-  .pill { background: var(--bg); border: 1px solid var(--brd); padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-  .creator-card { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--brd); }
-  .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 4px; }
-  .grid-item { aspect-ratio: 1/1; background: var(--tri); display: grid; place-items: center; font-size: 32px; overflow: hidden; }
+  .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 8px; }
+  .grid-item { aspect-ratio: 1/1; background: var(--tri); display: grid; place-items: center; font-size: 30px; overflow: hidden; }
   .grid-item img { width: 100%; height: 100%; object-fit: cover; }
-  .reel { position: relative; height: 480px; background: #111; color: #fff; margin: 10px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
-  .reel-bg { position: absolute; inset: 0; display: grid; place-items: center; font-size: 75px; background: linear-gradient(180deg, rgba(255,153,51,0.35), rgba(0,0,0,0.85)); }
-  .reel-meta { position: relative; z-index: 2; max-width: 80%; }
-  .reel-side { position: absolute; right: 12px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 16px; text-align: center; }
-  .reel-side button { background: none; border: none; color: #fff; font-size: 24px; cursor: pointer; }
-  .dm-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--brd); cursor: pointer; }
-  .chat-box { height: 230px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
-  .bubble { padding: 9px 14px; border-radius: 18px; max-width: 75%; font-size: 14px; }
+
+  .reel { position: relative; height: 450px; background: #111; color: #fff; margin: 10px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; }
+  .reel-bg { position: absolute; inset: 0; display: grid; place-items: center; font-size: 70px; background: linear-gradient(180deg, rgba(255,153,51,0.35), rgba(0,0,0,0.85)); }
+  .reel-meta { position: relative; z-index: 2; }
+  .reel-side { position: absolute; right: 12px; bottom: 20px; z-index: 2; display: flex; flex-direction: column; gap: 14px; }
+  .reel-side button { background: none; border: none; color: #fff; font-size: 22px; cursor: pointer; }
+
+  .dm-row { display: flex; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid var(--brd); cursor: pointer; }
+  .chat-box { height: 220px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--bg); }
+  .bubble { padding: 8px 14px; border-radius: 16px; max-width: 75%; font-size: 14px; }
   .bubble.me { background: var(--blue); color: #fff; align-self: flex-end; }
   .bubble.them { background: var(--card); border: 1px solid var(--brd); align-self: flex-start; }
-  .prof-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px; }
-  .prof-dp { width: 80px; height: 80px; border-radius: 50%; background: var(--ig); padding: 3px; }
-  .prof-dp span { display: grid; place-items: center; width: 100%; height: 100%; background: var(--card); border-radius: 50%; font-size: 36px; }
-  .prof-stats { display: flex; gap: 22px; text-align: center; font-size: 14px; }
-  .sub-tabs { display: flex; border-top: 1px solid var(--brd); border-bottom: 1px solid var(--brd); }
-  .sub-tabs button { flex: 1; padding: 10px; background: none; border: none; color: var(--sub); font-weight: bold; cursor: pointer; }
-  .sub-tabs button.active { color: var(--text); border-bottom: 2px solid var(--text); }
 
   nav.b-nav { position: fixed; bottom: 0; left: 0; right: 0; max-width: 500px; margin: 0 auto; background: var(--card); border-top: 1px solid var(--brd); display: flex; justify-content: space-around; padding: 10px 0; z-index: 100; }
-  nav.b-nav button { background: none; border: none; color: var(--sub); font-size: 22px; cursor: pointer; }
-  nav.b-nav button.active { color: var(--text); transform: scale(1.1); }
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 300; place-items: center; padding: 16px; }
-  .story-card { width: 100%; max-width: 360px; height: 500px; border-radius: 16px; background: var(--tri); color: #111; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  nav.b-nav button { background: none; border: none; font-size: 22px; cursor: pointer; opacity: 0.6; }
+  nav.b-nav button.active { opacity: 1; transform: scale(1.15); }
+
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 300; place-items: center; padding: 16px; }
+  .story-card { width: 100%; max-width: 350px; height: 460px; border-radius: 16px; background: var(--tri); color: #111; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
 </style>
 </head>
 <body>
-
-<div id="login-screen">
-  <div class="login-box">
-    <div class="logo" style="font-size:32px; margin-bottom:8px;">Indian Insta 🇮🇳</div>
-    <p style="color:var(--sub); font-size:13px; margin-bottom:18px;">अपना देश, अपना सोशल ऐप ❤️</p>
-    <input type="text" id="login-name" class="inp" placeholder="अपना नाम लिखें (जैसे: Gaurav Pandey)">
-    <input type="text" id="login-bio" class="inp" placeholder="अपना Bio लिखें (जैसे: Proud Indian 🇮🇳)">
-    <button type="button" class="btn-blue" style="width:100%; padding:10px;" onclick="doLogin()">Log In करें</button>
-  </div>
-</div>
 
 <div class="app-wrap">
   <header>
@@ -135,6 +85,71 @@
         <option value="mr">मराठी</option>
         <option value="bn">বাংলা</option>
         <option value="ta">தமிழ்</option>
-        <option value="gu">ગુજરાતી</option>
       </select>
-      <button class="icon-btn" onclick="showNotif()">❤️ <b id="n-cnt">3</b></button>
+      <button class="icon-btn" onclick="alert('❤️ राहुल और प्रिया ने आपकी पोस्ट को Like किया!')">❤️ 3</button>
+      <button class="icon-btn" onclick="document.body.classList.toggle('dark')">🌓</button>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <div id="tab-home" class="section active">
+    <div class="stories" id="story-bar">
+      <div class="story" onclick="newStory()"><div class="ring"><span>➕</span></div><div>Your Story</div></div>
+      <div class="story" onclick="openStory('Rahul','जय हिन्द! 🇮🇳 भारत की डिजिटल क्रांति।',148)"><div class="ring"><span>😊</span></div><div>Rahul</div></div>
+      <div class="story" onclick="openStory('Aman','क्रिकेट मैच देखने कौन तैयार है? 🏏',112)"><div class="ring"><span>😎</span></div><div>Aman</div></div>
+      <div class="story" onclick="openStory('Priya','नई रंगोली डिज़ाइन कैसी लगी? ✨',240)"><div class="ring"><span>🌟</span></div><div>Priya</div></div>
+    </div>
+
+    <div class="create-box">
+      <input type="text" id="cap-in" class="inp" placeholder="मन की बात लिखें... (#Bharat #IndianInsta)">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <input type="file" id="file-in" accept="image/*,video/*" style="font-size:12px;">
+        <button type="button" class="btn-blue" onclick="sharePost()">Post करें</button>
+      </div>
+    </div>
+
+    <div id="feed"></div>
+  </div>
+
+  <!-- EXPLORE -->
+  <div id="tab-explore" class="section">
+    <div style="padding:12px;"><input type="text" id="exp-in" class="inp" style="margin:0;" placeholder="🔍 Search Creators या #Hashtags..." oninput="renderCreators()"></div>
+    <div style="padding:0 12px 10px; display:flex; gap:6px; flex-wrap:wrap;">
+      <button class="btn-gray" onclick="pickTag('#Bharat')">#Bharat</button>
+      <button class="btn-gray" onclick="pickTag('#CricketIndia')">#CricketIndia</button>
+      <button class="btn-gray" onclick="pickTag('#DesiFood')">#DesiFood</button>
+    </div>
+    <div id="creator-box"></div>
+    <div class="ig-grid" id="explore-grid"></div>
+  </div>
+
+  <div id="tab-reels" class="section">
+    <div style="padding:12px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--brd);">
+      <b>🎬 Indian Reels</b>
+      <input type="file" id="reel-file" accept="video/*" style="display:none" onchange="addReel(event)">
+      <button type="button" class="btn-blue" onclick="document.getElementById('reel-file').click()">+ Upload Reel</button>
+    </div>
+    <div id="reels-box"></div>
+  </div>
+
+  <div id="tab-chat" class="section">
+    <div class="dm-row" onclick="document.getElementById('chat-title').innerText='🇮🇳 Indian Creators Group'">
+      <b>🇮🇳 Indian Creators Group</b><span style="color:var(--blue);font-size:12px;">Group</span>
+    </div>
+    <div class="dm-row" onclick="document.getElementById('chat-title').innerText='Priya Sharma ☑️'">
+      <b>Priya Sharma ☑️</b><span style="color:var(--sub);font-size:12px;">Online</span>
+    </div>
+    <div style="padding:10px 14px; border-bottom:1px solid var(--brd);"><b id="chat-title">🇮🇳 Indian Creators Group</b></div>
+    <div class="chat-box" id="dm-msgs">
+      <div class="bubble them"><b>Rahul:</b> नमस्ते दोस्तों! Indian Insta पर स्वागत है 🙏</div>
+      <div class="bubble me">जय हिन्द! यह ऐप बहुत शानदार है 🇮🇳❤️</div>
+    </div>
+    <div style="display:flex; gap:8px; padding:10px;">
+      <input type="text" id="dm-in" class="inp" style="margin:0;" placeholder="Message...">
+      <button type="button" class="btn-gray" onclick="sendPic()">📷</button>
+      <button type="button" class="btn-blue" onclick="sendDM()">Send</button>
+    </div>
+  </div>
+
+  <div id="tab-profile" class="section">
+    <div style="padding:16px; display:flex; align-items:center; gap:18px;">
